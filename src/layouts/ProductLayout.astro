@@ -12,8 +12,12 @@ interface Props {
 const {
   title,
   description = "A product by Syifa Maulaya.",
-  image = "/og-image.png"
+  image = "/projects/circly/circly-desktop-dark.png"
 } = Astro.props;
+
+const ogImageUrl = /^https?:\/\//.test(image)
+  ? image
+  : new URL(withBase(image), Astro.site ?? Astro.url).toString();
 ---
 
 <!doctype html>
@@ -21,7 +25,7 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/altera-logo.svg')} />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Google Fonts -->
@@ -38,23 +42,31 @@ const {
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.url)} />
+    <meta property="og:image" content={ogImageUrl} />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL(image, Astro.url)} />
+    <meta property="twitter:image" content={ogImageUrl} />
 
     <!-- Pre-hydration Theme Initializer (Anti-FOUC) -->
     <script is:inline>
-      (function() {
+      (function () {
         try {
-          const saved = localStorage.getItem('altera_deck_mode');
+          const saved =
+            localStorage.getItem("altera_deck_theme") ||
+            localStorage.getItem("altera_deck_mode");
           if (saved) {
-            document.documentElement.setAttribute('data-deck', saved);
+            const normalized =
+              saved === "acid"
+                ? "emerald"
+                : saved === "forge"
+                  ? "orange"
+                  : saved;
+            document.documentElement.setAttribute("data-deck", normalized);
           } else {
-            document.documentElement.setAttribute('data-deck', 'cyan');
+            document.documentElement.setAttribute("data-deck", "cyan");
           }
         } catch (e) {}
       })();
