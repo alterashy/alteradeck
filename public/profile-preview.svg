@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" fill="none">
+  <defs>
+    <!-- Structural 40x40 Grid -->
+    <pattern id="structural-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E2D47" stroke-width="1"
+        stroke-opacity="0.32" />
+    </pattern>
+  </defs>
+
+  <!-- Workbench Canvas -->
+  <rect width="840" height="420" rx="10" fill="#0A101D" />
+  <rect width="840" height="420" rx="10" fill="url(#structural-grid)" />
+
+  <!-- Header Brand Wordmark -->
+  <circle cx="56" cy="57" r="4" fill="#06B6D4" />
+  <text x="70" y="63" fill="#F8FAFC" font-family="Outfit, ui-sans-serif, system-ui, sans-serif"
+    font-size="16" font-weight="700" letter-spacing="-0.3"> altera<tspan fill="#06B6D4">.deck</tspan>
+  </text>
+
+  <!-- Chromatic Deck Spectrum Tuner Dots -->
+  <rect x="740" y="48" width="48" height="18" fill="#121B2D" stroke="#1E2D47" />
+  <rect x="746" y="54" width="6" height="6" fill="#06B6D4" />
+  <rect x="756" y="54" width="6" height="6" fill="#F59E0B" opacity="0.55" />
+  <rect x="766" y="54" width="6" height="6" fill="#10B981" opacity="0.55" />
+  <rect x="776" y="54" width="6" height="6" fill="#F0562E" opacity="0.55" />
+
+  <!-- Hero Section: Structural Metadata Eyebrow -->
+  <line x1="52" y1="112" x2="92" y2="112" stroke="#1E2D47" />
+  <text x="104" y="116" fill="#94A3B8"
+    font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11"
+    letter-spacing="1.6">
+    // ALTERA.DECK // DIGITAL WORKBENCH
+  </text>
+
+  <!-- Main Thesis Headline -->
+  <text x="52" y="172" fill="#F8FAFC" font-family="Outfit, ui-sans-serif, system-ui, sans-serif"
+    font-size="44" font-weight="800" letter-spacing="-0.8">
+    Architecting systems.
+  </text>
+  <text x="52" y="222" fill="#06B6D4" font-family="Outfit, ui-sans-serif, system-ui, sans-serif"
+    font-size="44" font-weight="800" letter-spacing="-0.8">
+    Crafting experiences.
+  </text>
+
+  <!-- Body Content (exact copy from HeroSection.astro) -->
+  <text x="52" y="262" fill="#94A3B8" font-family="Inter, ui-sans-serif, system-ui, sans-serif"
+    font-size="14">
+    This is where ideas get built, tested, and shipped. I am Syifa Maulaya, a full stack engineer
+  </text>
+  <text x="52" y="283" fill="#94A3B8" font-family="Inter, ui-sans-serif, system-ui, sans-serif"
+    font-size="14">
+    taking complex logic and turning it into fast, reliable software that works in the real world.
+  </text>
+
+  <!-- Primary CTA (Sharp 0px Workbench Button) -->
+  <rect x="52" y="314" width="212" height="40" fill="#06B6D4" />
+  <text x="158" y="338" text-anchor="middle" fill="#0A101D"
+    font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11"
+    font-weight="700" letter-spacing="1.2">
+    OPEN PERSONAL PAGE →
+  </text>
+
+  <rect x="280" y="314" width="196" height="40" fill="#121B2D" stroke="#1E2D47" />
+  <text x="378" y="338" text-anchor="middle" fill="#94A3B8"
+    font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11"
+    letter-spacing="0.5">
+    www.alteradeck.my.id
+  </text>
+
+  <!-- Decorative Technical Element (SYS.RDY) -->
+  <g opacity="0.55">
+    <rect x="714" y="346" width="7" height="7" fill="#06B6D4" />
+    <text x="728" y="353" fill="#94A3B8"
+      font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10"
+      letter-spacing="1.5">
+      SYS.RDY
+    </text>
+  </g>
+</svg>
