@@ -1,22 +1,37 @@
 ---
 // src/pages/products/index.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import TechIcon from "../../components/ui/TechIcon.astro";
+import { projects } from "../../data/projects";
+import { withBase } from "../../utils/url";
+
+const publishedProducts = projects.filter((project) => project.isProduct);
 ---
 
 <BaseLayout
   title="Products | Altera Deck"
-  description="Tools, web applications, and software projects built by Syifa Maulaya inside Altera Deck."
+  description="Published web applications and developer tools built by Syifa Maulaya for real-world use."
 >
   <main
     class="w-full max-w-7xl mx-auto px-6 pt-16 pb-32 min-h-[80vh] border-l border-r border-workbench-border"
   >
-    <div class="flex items-center gap-4 mb-8">
-      <div class="h-px w-8 bg-workbench-accent"></div>
-      <span
-        class="font-mono text-xs tracking-widest text-workbench-accent uppercase"
-      >
-        // altera.deck // Product Directory
-      </span>
+    <div
+      class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-workbench-border/60"
+    >
+      <div class="flex items-center gap-4">
+        <div class="h-px w-8 bg-workbench-accent"></div>
+        <span
+          class="font-mono text-xs tracking-widest text-workbench-accent uppercase"
+        >
+          // altera.deck // Product Directory
+        </span>
+      </div>
+      <div class="font-mono text-xs text-workbench-muted flex items-center gap-2">
+        <span>PUBLISHED</span>
+        <span class="text-workbench-accent font-bold">
+          [ {String(publishedProducts.length).padStart(2, "0")} ]
+        </span>
+      </div>
     </div>
 
     <h1
@@ -24,39 +39,91 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     >
       Altera Deck Products
     </h1>
-    <p class="font-body text-base text-workbench-muted max-w-2xl mb-16">
-      Tools, web applications, and software projects built by Syifa Maulaya.
+    <p class="font-body text-base text-workbench-muted max-w-2xl mb-14">
+      Published tools and web applications built by Syifa Maulaya for everyday use.
     </p>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <!-- Placeholder slots for upcoming products -->
-      <div
-        class="border border-workbench-border border-dashed p-12 flex flex-col items-center justify-center text-center bg-workbench-surface/10 min-h-70"
-      >
-        <div class="w-3 h-3 bg-workbench-muted/40 mb-4"></div>
-        <span
-          class="font-mono text-sm tracking-widest text-workbench-muted uppercase mb-2"
-        >
-          [ Slot Available ]
-        </span>
-        <p class="font-body text-xs text-workbench-muted/60 max-w-xs">
-          New web tools and SaaS applications currently in development.
-        </p>
-      </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {publishedProducts.map((product) => {
+        const liveUrl = product.showcase?.liveUrl ?? product.link;
+        const repoUrl = product.showcase?.repoUrl;
+        const showcaseHref = product.showcase
+          ? withBase(`/projects/${product.slug}`)
+          : undefined;
 
-      <div
-        class="border border-workbench-border border-dashed p-12 flex flex-col items-center justify-center text-center bg-workbench-surface/10 min-h-70"
-      >
-        <div class="w-3 h-3 bg-workbench-muted/40 mb-4"></div>
-        <span
-          class="font-mono text-sm tracking-widest text-workbench-muted uppercase mb-2"
-        >
-          [ In Progress ]
-        </span>
-        <p class="font-body text-xs text-workbench-muted/60 max-w-xs">
-          Internal utilities and web projects currently being built.
-        </p>
-      </div>
+        return (
+          <article class="group flex flex-col justify-between p-7 bg-workbench-surface/20 border border-workbench-border hover:border-workbench-accent/70 hover:bg-workbench-surface/40 transition-colors duration-200 ease-out relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-12 h-12 bg-linear-to-bl from-workbench-accent/20 to-transparent translate-x-full -translate-y-full group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-200 ease-out pointer-events-none"></div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-2 font-mono text-[11px] text-workbench-accent tracking-wider uppercase font-semibold">
+                  <span class="w-2 h-2 bg-workbench-accent" aria-hidden="true"></span>
+                  <span>Live</span>
+                </span>
+                <span class="font-mono text-[10px] uppercase px-2 py-0.5 bg-workbench-surface border border-workbench-border text-workbench-muted">
+                  {product.highlight}
+                </span>
+              </div>
+
+              <h2 class="font-display font-bold text-2xl text-workbench-text mb-1 group-hover:text-workbench-accent transition-colors duration-200 ease-out">
+                {product.name}
+              </h2>
+              <p class="font-mono text-xs text-workbench-muted/80 mb-4">
+                {product.tagline}
+              </p>
+              <p class="font-body text-sm text-workbench-muted leading-relaxed mb-6">
+                {product.description}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-workbench-border/60 mt-auto flex flex-col gap-4">
+              <div class="flex flex-wrap gap-2">
+                {product.stack.map((tech) => (
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-workbench-surface/90 border border-workbench-border font-mono text-[11px] text-workbench-text">
+                    <TechIcon name={tech} class="w-3.5 h-3.5" />
+                    <span>{tech}</span>
+                  </span>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 bg-workbench-accent text-workbench-bg font-mono text-[11px] font-semibold uppercase tracking-widest hover:opacity-90 transition-opacity duration-200"
+                >
+                  <span>Launch App</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+
+                {showcaseHref && (
+                  <a
+                    href={showcaseHref}
+                    class="inline-flex items-center gap-1.5 px-4 py-2 bg-workbench-surface/60 border border-workbench-border text-workbench-text font-mono text-[11px] uppercase tracking-widest hover:border-workbench-accent hover:text-workbench-accent transition-colors duration-200"
+                  >
+                    <span>Showcase</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                )}
+
+                {repoUrl && (
+                  <a
+                    href={repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-workbench-muted hover:text-workbench-accent transition-colors duration-200"
+                  >
+                    <span>GitHub</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </div>
   </main>
 </BaseLayout>

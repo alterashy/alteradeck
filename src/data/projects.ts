@@ -53,6 +53,7 @@ export interface Project {
   highlight: string;
   stack: string[];
   link: string;
+  isProduct?: boolean;
   showcase?: ProjectShowcase;
 }
 
@@ -203,6 +204,7 @@ export const projects: Project[] = [
     highlight: '100% Local & Private',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'CodeMirror'],
     link: 'https://mdforge-ashen.vercel.app/',
+    isProduct: true,
     showcase: {
       liveUrl: 'https://mdforge-ashen.vercel.app/',
       repoUrl: 'https://github.com/alterashy/markdown-to-pdf',
