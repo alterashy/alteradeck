@@ -18,6 +18,20 @@ export const CYCLE_INTERVAL_MS = 8000; // 8 seconds per color
 const STORAGE_KEY_MODE = 'altera_deck_theme';
 const STORAGE_KEY_PAUSED = 'altera_deck_paused';
 
+function safeGetStorage(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeSetStorage(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {}
+}
+
 class ThemeController {
   private currentIndex: number = 0;
   private isPaused: boolean = false;
@@ -27,10 +41,10 @@ class ThemeController {
     if (typeof window === 'undefined') return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const savedPaused = localStorage.getItem(STORAGE_KEY_PAUSED);
+    const savedPaused = safeGetStorage(STORAGE_KEY_PAUSED);
     this.isPaused = savedPaused !== null ? savedPaused === 'true' : prefersReducedMotion;
 
-    const savedMode = localStorage.getItem(STORAGE_KEY_MODE) || localStorage.getItem('altera_deck_mode');
+    const savedMode = safeGetStorage(STORAGE_KEY_MODE) || safeGetStorage('altera_deck_mode');
     // Map legacy 'acid' -> 'emerald', 'forge' -> 'orange'
     const normalizedMode = savedMode === 'acid' ? 'emerald' : savedMode === 'forge' ? 'orange' : savedMode;
     const foundIndex = THEME_COLORS.findIndex((m) => m.id === normalizedMode);
@@ -44,6 +58,7 @@ class ThemeController {
 
     // Keyboard shortcut: Press 'T' to cycle colors
     window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
       if (e.key.toLowerCase() === 't') {
         this.nextColor(true);
@@ -80,7 +95,7 @@ class ThemeController {
 
   public togglePause(): boolean {
     this.isPaused = !this.isPaused;
-    localStorage.setItem(STORAGE_KEY_PAUSED, String(this.isPaused));
+    safeSetStorage(STORAGE_KEY_PAUSED, String(this.isPaused));
 
     if (this.isPaused) {
       this.stopCycle();
@@ -96,10 +111,10 @@ class ThemeController {
     const color = THEME_COLORS[index];
     document.documentElement.setAttribute('data-deck', color.id);
 
-    try {
-      localStorage.setItem(STORAGE_KEY_MODE, color.id);
-      localStorage.setItem('altera_deck_mode', color.id);
-    } catch (e) {}
+    if (persist) {
+      safeSetStorage(STORAGE_KEY_MODE, color.id);
+      safeSetStorage('altera_deck_mode', color.id);
+    }
 
     this.dispatchChangeEvent();
   }
@@ -146,7 +161,3 @@ export function getThemeController(): ThemeController {
   }
   return controllerInstance;
 }
-
-// Backwards compatibility alias
-export const getDeckController = getThemeController;
-export const DECK_MODES = THEME_COLORS;
