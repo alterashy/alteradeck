@@ -1,0 +1,340 @@
+// src/data/projects.ts
+
+export interface ProjectSnapshot {
+  id: string;
+  label: string;
+  src: string;
+  alt: string;
+  caption: string;
+  device?: 'desktop' | 'mobile';
+}
+
+export interface ProjectSpec {
+  label: string;
+  value: string;
+}
+
+export interface EngineeringHighlight {
+  title: string;
+  tag: string;
+  summary: string;
+}
+
+export interface ProjectCapability {
+  title: string;
+  description: string;
+}
+
+export interface TechStackGroup {
+  category: string;
+  items: {
+    name: string;
+    role: string;
+  }[];
+}
+
+export interface ProjectShowcase {
+  liveUrl?: string;
+  repoUrl?: string;
+  overview: string[];
+  specs: ProjectSpec[];
+  snapshots: ProjectSnapshot[];
+  engineeringHighlights: EngineeringHighlight[];
+  capabilities: ProjectCapability[];
+  stackGroups: TechStackGroup[];
+}
+
+export interface Project {
+  id: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  highlight: string;
+  stack: string[];
+  link: string;
+  showcase?: ProjectShowcase;
+}
+
+export const projects: Project[] = [
+  {
+    id: 'PRJ_01',
+    slug: 'circly',
+    name: 'Circly',
+    tagline: 'Threads Style Social Platform',
+    description:
+      'A social microblogging web app with For You and Following feeds, chained thread posts, nested replies, persona switching, and database storage powered by Hono and Turso.',
+    highlight: 'Hono + Turso',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Hono', 'Turso', 'Zustand'],
+    link: 'https://circly-alpha.vercel.app/',
+    showcase: {
+      liveUrl: 'https://circly-alpha.vercel.app/',
+      repoUrl: 'https://github.com/alterashy',
+      overview: [
+        'Circly is a full stack social web app inspired by Threads. It was built to show clean database design for social feeds, responsive UI, and a fast API backend.',
+        'Visitors and interviewers can switch between demo accounts from the sidebar to test following users, mutual connections, chained threads, bookmarks, and likes without creating an account.'
+      ],
+      specs: [
+        { label: 'Role / Scope', value: 'Full Stack Architecture & UI' },
+        { label: 'Frontend', value: 'React 19 + Vite + Zustand' },
+        { label: 'Backend API', value: 'Hono (Node & Vercel Serverless)' },
+        { label: 'Database', value: 'Turso (libSQL / SQLite)' }
+      ],
+      snapshots: [
+        {
+          id: 'desktop-dark',
+          label: 'Desktop Dark',
+          src: '/projects/circly/circly-desktop-dark.png',
+          alt: 'Circly desktop home feed in dark theme',
+          caption: 'Main For You and Following feed with sidebar navigation, post actions, and discovery panel in dark mode.',
+          device: 'desktop'
+        },
+        {
+          id: 'desktop-light',
+          label: 'Desktop Light',
+          src: '/projects/circly/circly-desktop-light.png',
+          alt: 'Circly desktop home feed in light theme',
+          caption: 'Clean light mode theme with matching layout and readable typography across every screen.',
+          device: 'desktop'
+        },
+        {
+          id: 'thread-detail',
+          label: 'Thread Detail',
+          src: '/projects/circly/circly-thread-detail.png',
+          alt: 'Circly nested thread detail and chained loops view',
+          caption: 'Multi part thread posts and nested reply conversations connected in a single thread view.',
+          device: 'desktop'
+        },
+        {
+          id: 'profile',
+          label: 'Profile & Graph',
+          src: '/projects/circly/circly-profile.png',
+          alt: 'Circly user profile and social graph view',
+          caption: 'User profile page showing bio details, followers, following, mutual connections, and posts.',
+          device: 'desktop'
+        },
+        {
+          id: 'mobile-feed',
+          label: 'Mobile Feed',
+          src: '/projects/circly/circly-mobile-feed.png',
+          alt: 'Circly responsive mobile feed layout',
+          caption: 'Mobile layout with bottom navigation and compact post cards designed for smaller screens.',
+          device: 'mobile'
+        }
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Fast Single Request Loading',
+          tag: 'API Performance',
+          summary:
+            'The bootstrap endpoint groups 7 database read queries into one Turso batch call, loading users, follows, posts, likes, reposts, bookmarks, and activity in a single request.'
+        },
+        {
+          title: 'Simple Relational Post Model',
+          tag: 'Data Modeling',
+          summary:
+            'One indexed posts table stores regular posts, ordered multi part threads, and nested replies, linked cleanly across 7 tables with automatic cascade deletes.'
+        },
+        {
+          title: 'Safe Server Side API',
+          tag: 'Security & Deploy',
+          summary:
+            'All database calls run through a Hono backend so Turso credentials never reach the browser. The same API code runs both locally on Node and on Vercel serverless functions.'
+        },
+        {
+          title: 'Instant Demo Account Switching',
+          tag: 'Reviewer UX',
+          summary:
+            'Seeded demo accounts let reviewers switch users in one click to test follows, mutual lists, reposts, and activity alerts with zero login friction.'
+        }
+      ],
+      capabilities: [
+        {
+          title: 'Home Feed & Chained Loops',
+          description:
+            'Browse For You and Following feeds, write single posts or multi part threads, and reply inside nested conversations.'
+        },
+        {
+          title: 'Social Graph & Engagement',
+          description:
+            'Like posts and replies, repost updates, save bookmarks, follow or unfollow users, and view Followers, Following, and Mutuals.'
+        },
+        {
+          title: 'Explore & Activity Stream',
+          description:
+            'Search posts, hashtags, and people, check trending topics, and view live notifications for likes, replies, reposts, and follows.'
+        },
+        {
+          title: 'Persona Switcher & Themes',
+          description:
+            'Switch between demo accounts from the sidebar and toggle between Dark and Light themes at any time.'
+        }
+      ],
+      stackGroups: [
+        {
+          category: 'Frontend',
+          items: [
+            { name: 'React', role: 'UI components (React 19)' },
+            { name: 'TypeScript', role: 'Static typing across the app' },
+            { name: 'Vite', role: 'Fast dev server & build tool' },
+            { name: 'Tailwind CSS', role: 'Utility styling (v4)' },
+            { name: 'Zustand', role: 'Simple client state management' },
+            { name: 'Framer Motion', role: 'Smooth UI animations' }
+          ]
+        },
+        {
+          category: 'Backend & Persistence',
+          items: [
+            { name: 'Hono', role: 'Lightweight REST API' },
+            { name: 'Turso', role: 'Managed libSQL database' },
+            { name: 'Vercel', role: 'Hosting & serverless API' }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: 'PRJ_02',
+    slug: 'mdforge',
+    name: 'MDForge',
+    tagline: 'Local Markdown Publishing Workbench',
+    description:
+      'A private browser Markdown editor with a live A4 split preview, LaTeX math, Mermaid diagrams, and local export to vector PDF, standalone HTML, and Markdown with zero server uploads.',
+    highlight: '100% Local & Private',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'CodeMirror'],
+    link: 'https://mdforge-ashen.vercel.app/',
+    showcase: {
+      liveUrl: 'https://mdforge-ashen.vercel.app/',
+      repoUrl: 'https://github.com/alterashy/markdown-to-pdf',
+      overview: [
+        'MDForge is a local Markdown editor built for developers, students, and writers who want clean PDF and HTML documents without uploading files to external servers.',
+        'Everything runs inside the browser, including Markdown parsing, code highlighting, LaTeX math, Mermaid diagrams, autosave, and file exports.'
+      ],
+      specs: [
+        { label: 'Role / Scope', value: 'Frontend Architecture & Export Engine' },
+        { label: 'Framework', value: 'Next.js 16 (App Router) + React 19' },
+        { label: 'Editor & Math', value: 'CodeMirror 6 + KaTeX + Mermaid' },
+        { label: 'Privacy Model', value: '100% Local in Browser' }
+      ],
+      snapshots: [
+        {
+          id: 'editor-mermaid-light',
+          label: 'Editor + Mermaid',
+          src: '/projects/mdforge/06-editor-mermaid-light.png',
+          alt: 'MDForge split editor with live Mermaid diagram rendering in light theme',
+          caption: 'Resizable CodeMirror 6 editor next to a live A4 preview rendering crisp Mermaid vector diagrams.',
+          device: 'desktop'
+        },
+        {
+          id: 'editor-katex-dark',
+          label: 'Editor + KaTeX Dark',
+          src: '/projects/mdforge/07-editor-katex-dark.png',
+          alt: 'MDForge dark theme editor showing KaTeX LaTeX math formulas',
+          caption: 'Dark writing theme with VS Code syntax highlighting and live KaTeX math formulas.',
+          device: 'desktop'
+        },
+        {
+          id: 'editor-export-modal',
+          label: 'Export Modal',
+          src: '/projects/mdforge/08-editor-export-modal.png',
+          alt: 'MDForge export options dialog for PDF, HTML, and Markdown',
+          caption: 'Export dialog to choose paper size (A4 or US Letter), margin presets, and output format.',
+          device: 'desktop'
+        },
+        {
+          id: 'dashboard-light',
+          label: 'Dashboard Light',
+          src: '/projects/mdforge/01-dashboard-hero-light.png',
+          alt: 'MDForge dashboard hero in light mode',
+          caption: 'Home dashboard with saved draft recovery and quick access to the editor.',
+          device: 'desktop'
+        },
+        {
+          id: 'dashboard-dark',
+          label: 'Dashboard Dark',
+          src: '/projects/mdforge/02-dashboard-hero-dark.png',
+          alt: 'MDForge dashboard hero in dark mode',
+          caption: 'Dark theme for comfortable reading while keeping exported PDFs on clean white paper.',
+          device: 'desktop'
+        },
+        {
+          id: 'dashboard-templates',
+          label: 'Starter Templates',
+          src: '/projects/mdforge/03-dashboard-templates-light.png',
+          alt: 'MDForge starter templates library',
+          caption: 'Ready to use templates for technical specs, academic papers, resumes, and meeting notes.',
+          device: 'desktop'
+        }
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Clean Light Paper PDF Printing',
+          tag: 'PDF Engine',
+          summary:
+            'When printing from dark mode, the exporter temporarily applies the chosen paper size and margins, switches the page and Mermaid SVGs to light mode for crisp paper output, and restores dark mode right after.'
+        },
+        {
+          title: 'Smooth Two Way Scroll Sync',
+          tag: 'Editor UX',
+          summary:
+            'Keeps the editor and A4 preview aligned using animation frame throttled scroll listeners with a guard flag so scrolling one pane never triggers a loop in the other.'
+        },
+        {
+          title: 'Safe HTML, Math & Diagram Rendering',
+          tag: 'Security',
+          summary:
+            'Parses Markdown, code blocks, KaTeX math, and Mermaid diagrams, then cleans the output with DOMPurify using a custom allowlist that keeps math and SVG graphics intact.'
+        },
+        {
+          title: 'Offline Ready & Fault Tolerant',
+          tag: 'Resilience',
+          summary:
+            'Loads Mermaid on demand with per diagram error handling so one broken diagram never crashes the preview, paired with localStorage autosave and offline HTML export.'
+        }
+      ],
+      capabilities: [
+        {
+          title: 'Live Split Editor',
+          description:
+            'Write in CodeMirror 6 with VS Code syntax highlighting beside a resizable A4 preview and optional two way scroll sync.'
+        },
+        {
+          title: 'Vector PDF Export',
+          description:
+            'Export crisp vector PDFs using native print layout rules with A4 or US Letter paper sizes, margin presets, and clean page breaks.'
+        },
+        {
+          title: 'Standalone HTML & Markdown Export',
+          description:
+            'Download a single offline HTML file with bundled styles and safe sanitization, or save clean GitHub Flavored Markdown.'
+        },
+        {
+          title: 'Math, Diagrams & Templates',
+          description:
+            'Render inline and block KaTeX formulas, live Mermaid flowcharts and graphs, local draft autosave, and starter templates.'
+        }
+      ],
+      stackGroups: [
+        {
+          category: 'Application & Editor',
+          items: [
+            { name: 'Next.js', role: 'App Router framework (v16)' },
+            { name: 'React', role: 'Interactive editor UI (v19)' },
+            { name: 'TypeScript', role: 'Typed editor & export logic' },
+            { name: 'Tailwind CSS', role: 'UI & print layout styling' },
+            { name: 'CodeMirror', role: 'CodeMirror 6 Markdown editor' }
+          ]
+        },
+        {
+          category: 'Rendering & Security',
+          items: [
+            { name: 'Markdown It', role: 'Markdown & code block parser' },
+            { name: 'KaTeX', role: 'Fast LaTeX math rendering' },
+            { name: 'Mermaid', role: 'Vector diagrams from text' },
+            { name: 'DOMPurify', role: 'Safe HTML & SVG sanitization' }
+          ]
+        }
+      ]
+    }
+  }
+];

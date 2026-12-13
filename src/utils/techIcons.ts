@@ -16,7 +16,12 @@ const customIcons: Record<string, string> = {
   ffmpeg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><path fill="#007808" d="M10 20h80v60H10z" rx="8"/><path fill="#ffffff" d="M26 35h24v7H34v8h14v7H34v13H26V35zm28 0h24v7H62v8h14v7H62v13H54V35z"/><path fill="#00B400" d="M37 45l8 12h-6l-5-8-5 8h-6l8-12z"/></svg>`,
   mqtt: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="45" fill="#660066"/><path fill="#ffffff" d="M25 65l12-30h8l12 30h-7l-3-8H39l-3 8h-7zm16-14h8l-4-11-4 11zm18 14V35h7v30h-7zm11 0V35h7v30h-7z"/></svg>`,
   midtrans: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="16" fill="#002D62"/><path d="M25 35h50v8H25zm0 15h32v8H25zm0 15h42v8H25z" fill="#00AEFF"/><circle cx="72" cy="65" r="7" fill="#00FFC2"/></svg>`,
-  ssr: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><rect width="84" height="24" x="8" y="16" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/><circle cx="20" cy="28" r="4" fill="#38BDF8"/><rect width="84" height="24" x="8" y="44" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/><circle cx="20" cy="56" r="4" fill="#38BDF8"/><rect width="84" height="24" x="8" y="72" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/><circle cx="20" cy="84" r="4" fill="#38BDF8"/><path d="M50 35l12 15h-8v12h-8V50h-8l12-15z" fill="#F0562E"/></svg>`
+  ssr: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><rect width="84" height="24" x="8" y="16" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/><circle cx="20" cy="28" r="4" fill="#38BDF8"/><rect width="84" height="24" x="8" y="44" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/><circle cx="20" cy="56" r="4" fill="#38BDF8"/><rect width="84" height="24" x="8" y="72" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="4"/><circle cx="20" cy="84" r="4" fill="#38BDF8"/><path d="M50 35l12 15h-8v12h-8V50h-8l12-15z" fill="#F0562E"/></svg>`,
+  turso: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="18" fill="#0B1F1E"/><path d="M50 18L22 34v32l28 16 28-16V34L50 18z" stroke="#4FF8D2" stroke-width="6" stroke-linejoin="round"/><path d="M35 42h30M50 42v26" stroke="#4FF8D2" stroke-width="6" stroke-linecap="round"/></svg>`,
+  codemirror: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="18" fill="#1E1E2E"/><path d="M38 30L18 50l20 20M62 30l20 20-20 20M54 26L46 74" stroke="#D30707" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  katex: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="18" fill="#1A202C"/><path d="M26 26h48v10H38l22 14-22 14h36v10H26V64l20-14-20-14V26z" fill="#329894"/></svg>`,
+  mermaid: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="18" fill="#2A1221"/><path d="M22 32c14 0 22 10 28 24 6-14 14-24 28-24-2 22-12 36-28 42-16-6-26-20-28-42z" fill="#FF3670"/></svg>`,
+  dompurify: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="18" fill="#0F2419"/><path d="M50 18L24 28v20c0 17 11 30 26 36 15-6 26-19 26-36V28L50 18z" stroke="#22C55E" stroke-width="6" stroke-linejoin="round"/><path d="M38 50l8 8 16-16" stroke="#22C55E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 
 // Aliases mapping human-readable skills or project tech items to canonical icon names
@@ -109,27 +114,43 @@ const skillAliases: Record<string, string> = {
   'supabase': 'supabase',
   'midtrans api': 'midtrans',
   'midtrans': 'midtrans',
-  'ssr': 'ssr'
+  'ssr': 'ssr',
+  'hono': 'hono',
+  'turso': 'turso',
+  'libsql': 'turso',
+  'vite': 'vitejs',
+  'framer motion': 'framer',
+  'framer': 'framer',
+  'codemirror': 'codemirror',
+  'codemirror 6': 'codemirror',
+  'markdown': 'markdown',
+  'markdown it': 'markdown',
+  'markdown-it': 'markdown',
+  'katex': 'katex',
+  'mermaid': 'mermaid',
+  'mermaid.js': 'mermaid',
+  'dompurify': 'dompurify'
 };
 
 function loadIcons(): Record<string, IconEntry> {
   if (iconCache) return iconCache;
 
-  try {
-    const require = createRequire(import.meta.url);
-    const resolvedPath = require.resolve('tech-stack-icons');
-    const content = fs.readFileSync(resolvedPath, 'utf8');
-    const match = content.match(/var f=({.*?});var h=f;/);
-    if (match && match[1]) {
-      // Evaluate the icon dictionary object
-      iconCache = new Function(`return ${match[1]}`)();
-    }
-  } catch (err) {
-    console.warn('[techIcons] Could not load tech-stack-icons bundle:', err);
-    iconCache = {};
+  const require = createRequire(import.meta.url);
+  const resolvedPath = require.resolve('tech-stack-icons');
+  const content = fs.readFileSync(resolvedPath, 'utf8');
+  const match = content.match(/\b(?:var|const|let)\s+\w+=(\{"[^"]+":\{svg:\{[\s\S]*?\}\}\});/);
+
+  if (!match || !match[1]) {
+    throw new Error('[techIcons] Failed to extract icon map from tech-stack-icons bundle. Package format may have changed.');
   }
 
-  return iconCache || {};
+  const parsed = new Function(`return ${match[1]}`)() as Record<string, IconEntry>;
+  if (!parsed || Object.keys(parsed).length === 0) {
+    throw new Error('[techIcons] Extracted tech-stack-icons map is empty.');
+  }
+
+  iconCache = parsed;
+  return iconCache;
 }
 
 let idCounter = 0;

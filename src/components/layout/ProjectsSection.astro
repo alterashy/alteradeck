@@ -1,36 +1,8 @@
 ---
 // src/components/layout/ProjectsSection.astro
 import TechIcon from '../ui/TechIcon.astro';
-
-const projects = [
-  {
-    id: "PRJ_01",
-    name: "Circle",
-    tagline: "Threads style Social Platform",
-    description: "Social application with live posting, threaded discussions, follow graph, JWT authentication, and infinite scroll pagination with 95+ Lighthouse score.",
-    highlight: "95+ Lighthouse",
-    stack: ["React", "Express.js", "PostgreSQL", "Prisma ORM"],
-    link: "https://github.com/alterashy"
-  },
-  {
-    id: "PRJ_02",
-    name: "BookUs",
-    tagline: "Bus Ticket Booking Engine",
-    description: "Booking platform for passengers and administrators with seat selection, guest checkout, and Midtrans payment processing via Supabase Edge Functions.",
-    highlight: "Midtrans Snap API",
-    stack: ["React", "Supabase", "Midtrans API"],
-    link: "https://github.com/alterashy"
-  },
-  {
-    id: "PRJ_03",
-    name: "MieVerse",
-    tagline: "Instant Noodle Catalog and Reviews",
-    description: "Community review application with faceted search, server side rendering for SEO, and 98+ Lighthouse score.",
-    highlight: "98+ SEO Score",
-    stack: ["Next.js", "PostgreSQL", "SSR"],
-    link: "https://github.com/alterashy"
-  }
-];
+import { projects } from '../../data/projects';
+import { withBase } from '../../utils/url';
 ---
 
 <section id="projects" class="w-full max-w-7xl mx-auto px-6 py-24 border-l border-r border-b border-workbench-border">
@@ -44,60 +16,70 @@ const projects = [
     </div>
     <div class="font-mono text-xs text-workbench-muted flex items-center gap-2">
       <span>FEATURED ARCHIVES</span>
-      <span class="text-workbench-accent font-bold">[ 03 ]</span>
+      <span class="text-workbench-accent font-bold">[ {String(projects.length).padStart(2, '0')} ]</span>
     </div>
   </div>
 
   <!-- Projects Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {projects.map((project) => (
-      <a 
-        href={project.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group flex flex-col justify-between p-7 bg-workbench-surface/20 border border-workbench-border hover:border-workbench-accent/70 hover:bg-workbench-surface/40 transition-colors duration-200 ease-out relative overflow-hidden"
-      >
-        <!-- Structural corner accent on hover -->
-        <div class="absolute top-0 right-0 w-12 h-12 bg-linear-to-bl from-workbench-accent/20 to-transparent translate-x-full -translate-y-full group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-200 ease-out pointer-events-none"></div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {projects.map((project) => {
+      const hasShowcase = Boolean(project.showcase);
+      const cardHref = hasShowcase ? withBase(`/projects/${project.slug}`) : project.link;
 
-        <div>
-          <!-- Meta Top Bar -->
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="font-mono text-[11px] text-workbench-accent tracking-wider font-semibold">
-              // {project.id}
-            </span>
-            <span class="font-mono text-[10px] uppercase px-2 py-0.5 bg-workbench-surface border border-workbench-border text-workbench-muted">
-              {project.highlight}
-            </span>
-          </div>
+      return (
+        <a
+          href={cardHref}
+          target={hasShowcase ? undefined : '_blank'}
+          rel={hasShowcase ? undefined : 'noopener noreferrer'}
+          class="group flex flex-col justify-between p-7 bg-workbench-surface/20 border border-workbench-border hover:border-workbench-accent/70 hover:bg-workbench-surface/40 transition-colors duration-200 ease-out relative overflow-hidden"
+        >
+          <!-- Structural corner accent on hover -->
+          <div class="absolute top-0 right-0 w-12 h-12 bg-linear-to-bl from-workbench-accent/20 to-transparent translate-x-full -translate-y-full group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-200 ease-out pointer-events-none"></div>
 
-          <h3 class="font-display font-bold text-2xl text-workbench-text mb-1 group-hover:text-workbench-accent transition-colors duration-200 ease-out">
-            {project.name}
-          </h3>
-          <p class="font-mono text-xs text-workbench-muted/80 mb-4">
-            {project.tagline}
-          </p>
-
-          <p class="font-body text-sm text-workbench-muted leading-relaxed mb-6">
-            {project.description}
-          </p>
-        </div>
-
-        <!-- Tech Stack Badges with Authentic Icons -->
-        <div class="pt-4 border-t border-workbench-border/60 mt-auto">
-          <div class="font-mono text-[10px] uppercase tracking-wider text-workbench-muted/70 mb-2.5">
-            Built With:
-          </div>
-          <div class="flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-workbench-surface/90 border border-workbench-border font-mono text-[11px] text-workbench-text hover:border-workbench-accent/40 hover:text-white transition-colors duration-200 ease-out">
-                <TechIcon name={tech} class="w-3.5 h-3.5" />
-                <span>{tech}</span>
+          <div>
+            <!-- Meta Top Bar -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[11px] text-workbench-accent tracking-wider font-semibold">
+                // {project.id}
               </span>
-            ))}
+              <span class="font-mono text-[10px] uppercase px-2 py-0.5 bg-workbench-surface border border-workbench-border text-workbench-muted">
+                {project.highlight}
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl text-workbench-text mb-1 group-hover:text-workbench-accent transition-colors duration-200 ease-out">
+              {project.name}
+            </h3>
+            <p class="font-mono text-xs text-workbench-muted/80 mb-4">
+              {project.tagline}
+            </p>
+
+            <p class="font-body text-sm text-workbench-muted leading-relaxed mb-6">
+              {project.description}
+            </p>
           </div>
-        </div>
-      </a>
-    ))}
+
+          <!-- Tech Stack Badges with Authentic Icons -->
+          <div class="pt-4 border-t border-workbench-border/60 mt-auto">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-workbench-muted/70">
+                Built With:
+              </span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-workbench-accent opacity-80 group-hover:opacity-100 transition-opacity duration-200">
+                {hasShowcase ? 'View Showcase →' : 'View Repo ↗'}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              {project.stack.map((tech) => (
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-workbench-surface/90 border border-workbench-border font-mono text-[11px] text-workbench-text hover:border-workbench-accent/40 hover:text-white transition-colors duration-200 ease-out">
+                  <TechIcon name={tech} class="w-3.5 h-3.5" />
+                  <span>{tech}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </a>
+      );
+    })}
   </div>
 </section>

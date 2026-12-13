@@ -1,0 +1,523 @@
+---
+// src/pages/projects/[slug].astro
+import TechIcon from "../../components/ui/TechIcon.astro";
+import {
+  projects,
+  type Project,
+  type ProjectShowcase,
+} from "../../data/projects";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { withBase } from "../../utils/url";
+
+export function getStaticPaths() {
+  return projects
+    .filter((project): project is Project & { showcase: ProjectShowcase } =>
+      Boolean(project.showcase),
+    )
+    .map((project) => ({
+      params: { slug: project.slug },
+      props: { project },
+    }));
+}
+
+interface Props {
+  project: Project & { showcase: ProjectShowcase };
+}
+
+const { project } = Astro.props;
+const { showcase } = project;
+const firstSnapshot = showcase.snapshots[0];
+const ogImage = firstSnapshot?.src;
+---
+
+<BaseLayout
+  title={`${project.name} | Project Showcase | Altera Deck`}
+  description={`${project.tagline}. ${project.description}`}
+  image={ogImage}
+>
+  <main class="w-full max-w-7xl mx-auto px-6 border-l border-r border-workbench-border">
+    <!-- Breadcrumb & Top Bar -->
+    <div class="pt-10 pb-6 border-b border-workbench-border/60 flex flex-wrap items-center justify-between gap-4">
+      <a
+        href={withBase("/#projects")}
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-workbench-muted hover:text-workbench-accent transition-colors duration-200"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to Projects</span>
+      </a>
+
+      <div class="flex items-center gap-3 font-mono text-xs">
+        <span class="text-workbench-accent font-semibold">// {project.id}</span>
+        <span class="text-workbench-border">/</span>
+        <span class="uppercase px-2 py-0.5 bg-workbench-surface border border-workbench-border text-workbench-muted text-[10px]">
+          {project.highlight}
+        </span>
+      </div>
+    </div>
+
+    <!-- Hero Thesis -->
+    <section class="py-12 md:py-16 border-b border-workbench-border/60">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-workbench-accent mb-3">
+            {project.tagline}
+          </p>
+          <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl text-workbench-text tracking-tight mb-5">
+            {project.name}
+          </h1>
+          <p class="font-body text-base sm:text-lg text-workbench-muted leading-relaxed">
+            {project.description}
+          </p>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          {showcase.liveUrl && (
+            <a
+              href={showcase.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 bg-workbench-accent text-workbench-bg font-mono text-xs font-semibold uppercase tracking-widest hover:opacity-90 transition-opacity duration-200"
+            >
+              <span>Launch Live App</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          )}
+          {showcase.repoUrl && (
+            <a
+              href={showcase.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 bg-workbench-surface/60 border border-workbench-border text-workbench-text font-mono text-xs uppercase tracking-widest hover:border-workbench-accent hover:text-workbench-accent transition-colors duration-200"
+            >
+              <span>GitHub</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <!-- 4-Cell Spec Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-workbench-border bg-workbench-surface/20">
+        {showcase.specs.map((spec, idx) => (
+          <div
+            class:list={[
+              "p-4 sm:p-5",
+              idx > 0 && "border-t sm:border-t-0 border-workbench-border",
+              idx % 2 === 1 && "sm:border-l",
+              idx >= 2 && "sm:border-t lg:border-t-0",
+              idx > 0 && "lg:border-l",
+            ]}
+          >
+            <div class="font-mono text-[10px] uppercase tracking-widest text-workbench-muted/70 mb-1.5">
+              {spec.label}
+            </div>
+            <div class="font-mono text-xs sm:text-sm text-workbench-text font-medium">
+              {spec.value}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Signature Element: Interactive Snapshot Stage -->
+    {showcase.snapshots.length > 0 && (
+      <section
+        class="py-12 md:py-16 border-b border-workbench-border/60"
+        aria-label="Application snapshots"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="h-px w-6 bg-workbench-accent"></div>
+            <h2 class="font-mono text-xs uppercase tracking-widest text-workbench-accent">
+              Visual Walkthrough
+            </h2>
+          </div>
+          <span class="font-mono text-[11px] text-workbench-muted">
+            Click preview to inspect full resolution
+          </span>
+        </div>
+
+        <!-- View Switcher Tabs -->
+        <div
+          class="flex flex-wrap gap-2 mb-4"
+          role="tablist"
+          aria-label="Project screenshot views"
+        >
+          {showcase.snapshots.map((snap, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? "true" : "false"}
+              data-snapshot-tab={index}
+              class:list={[
+                "snapshot-tab px-3.5 py-2 font-mono text-xs border transition-colors duration-200 cursor-pointer",
+                index === 0
+                  ? "border-workbench-accent bg-workbench-surface text-workbench-accent"
+                  : "border-workbench-border bg-workbench-surface/20 text-workbench-muted hover:text-workbench-text hover:border-workbench-border/80",
+              ]}
+            >
+              {snap.label}
+            </button>
+          ))}
+        </div>
+
+        <!-- Stage Frame -->
+        <div class="border border-workbench-border bg-workbench-surface/30 overflow-hidden">
+          <!-- Window Chrome Bar -->
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-workbench-border bg-workbench-surface/60">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-workbench-border"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-workbench-border"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-workbench-border"></span>
+              <span
+                id="snapshot-active-label"
+                class="ml-2 font-mono text-[11px] text-workbench-muted"
+              >
+                {firstSnapshot.label}
+              </span>
+            </div>
+            <button
+              type="button"
+              id="snapshot-zoom-btn"
+              class="font-mono text-[11px] uppercase tracking-wider text-workbench-muted hover:text-workbench-accent transition-colors cursor-pointer"
+            >
+              Expand [+]
+            </button>
+          </div>
+
+          <!-- Image Viewport -->
+          <div class="p-4 sm:p-6 md:p-8 bg-workbench-bg/60 flex items-center justify-center min-h-75 sm:min-h-105">
+            {showcase.snapshots.map((snap, index) => (
+              <figure
+                data-snapshot-panel={index}
+                class:list={[
+                  "snapshot-panel w-full flex flex-col items-center",
+                  index !== 0 && "hidden",
+                ]}
+              >
+                <button
+                  type="button"
+                  data-zoom-trigger={index}
+                  class:list={[
+                    "group relative block overflow-hidden border border-workbench-border/80 bg-workbench-bg cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-workbench-accent",
+                    snap.device === "mobile" ? "max-w-85 w-full" : "w-full",
+                  ]}
+                  aria-label={`Open full-size preview of ${snap.label}`}
+                >
+                  <img
+                    src={withBase(snap.src)}
+                    alt={snap.alt}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    class="w-full h-auto block"
+                  />
+                </button>
+                <figcaption class="mt-4 font-body text-xs sm:text-sm text-workbench-muted text-center max-w-2xl">
+                  {snap.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Project Overview + Architecture Highlights -->
+    <section class="py-12 md:py-16 border-b border-workbench-border/60">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <!-- Left: Overview -->
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px w-6 bg-workbench-accent"></div>
+            <h2 class="font-mono text-xs uppercase tracking-widest text-workbench-accent">
+              Project Overview
+            </h2>
+          </div>
+          <div class="space-y-4 font-body text-sm sm:text-base text-workbench-muted leading-relaxed">
+            {showcase.overview.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right: Engineering & Architecture Highlights -->
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-px w-6 bg-workbench-accent"></div>
+            <h2 class="font-mono text-xs uppercase tracking-widest text-workbench-accent">
+              Architecture &amp; Engineering Notes
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {showcase.engineeringHighlights.map((item) => (
+              <article class="p-6 bg-workbench-surface/20 border border-workbench-border flex flex-col justify-between">
+                <div>
+                  <span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 bg-workbench-surface border border-workbench-border text-workbench-accent mb-3">
+                    {item.tag}
+                  </span>
+                  <h3 class="font-display font-bold text-lg text-workbench-text mb-2">
+                    {item.title}
+                  </h3>
+                  <p class="font-body text-sm text-workbench-muted leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="py-12 md:py-16 border-b border-workbench-border/60">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="h-px w-6 bg-workbench-accent"></div>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-workbench-accent">
+          Key Features
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {showcase.capabilities.map((cap) => (
+          <div class="p-6 border border-workbench-border bg-workbench-surface/15">
+            <h3 class="font-display font-bold text-lg text-workbench-text mb-2">
+              {cap.title}
+            </h3>
+            <p class="font-body text-sm text-workbench-muted leading-relaxed">
+              {cap.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Tech Stack Breakdown -->
+    <section class="py-12 md:py-16 border-b border-workbench-border/60">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="h-px w-6 bg-workbench-accent"></div>
+        <h2 class="font-mono text-xs uppercase tracking-widest text-workbench-accent">
+          Tech Stack Breakdown
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {showcase.stackGroups.map((group) => (
+          <div class="p-6 border border-workbench-border bg-workbench-surface/20">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-workbench-muted mb-4 pb-3 border-b border-workbench-border/60">
+              {group.category}
+            </h3>
+            <ul class="space-y-3">
+              {group.items.map((item) => (
+                <li class="flex items-center justify-between gap-4 py-1.5">
+                  <span class="inline-flex items-center gap-2.5 font-mono text-xs sm:text-sm text-workbench-text font-medium">
+                    <TechIcon name={item.name} class="w-4 h-4" />
+                    <span>{item.name}</span>
+                  </span>
+                  <span class="font-body text-xs sm:text-sm text-workbench-muted text-right">
+                    {item.role}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Bottom Return / CTA Bar -->
+    <div class="py-10 flex flex-wrap items-center justify-between gap-4">
+      <a
+        href={withBase("/#projects")}
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-workbench-muted hover:text-workbench-accent transition-colors duration-200"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to Selected Projects</span>
+      </a>
+
+      {showcase.liveUrl && (
+        <a
+          href={showcase.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-workbench-accent hover:underline"
+        >
+          <span>Try {project.name} Live</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      )}
+    </div>
+  </main>
+
+  <!-- Full-Resolution Snapshot Lightbox Modal -->
+  <div
+    id="snapshot-lightbox"
+    class="hidden fixed inset-0 z-100 bg-black/85 backdrop-blur-xs p-4 sm:p-8 flex-col items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Full resolution screenshot preview"
+  >
+    <div class="w-full max-w-6xl flex items-center justify-between gap-4 mb-3">
+      <span
+        id="lightbox-label"
+        class="font-mono text-xs uppercase tracking-widest text-white/90"
+      ></span>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="lightbox-prev"
+          class="px-3 py-1.5 border border-white/20 bg-black/60 text-white/80 hover:text-white hover:border-white/50 font-mono text-xs cursor-pointer"
+          aria-label="Previous screenshot"
+        >
+          &larr; Prev
+        </button>
+        <button
+          type="button"
+          id="lightbox-next"
+          class="px-3 py-1.5 border border-white/20 bg-black/60 text-white/80 hover:text-white hover:border-white/50 font-mono text-xs cursor-pointer"
+          aria-label="Next screenshot"
+        >
+          Next &rarr;
+        </button>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="px-3 py-1.5 border border-white/20 bg-black/60 text-white/80 hover:text-white hover:border-white/50 font-mono text-xs cursor-pointer"
+          aria-label="Close preview"
+        >
+          Close [Esc]
+        </button>
+      </div>
+    </div>
+
+    <div class="w-full max-w-6xl max-h-[80vh] overflow-auto flex items-center justify-center border border-white/15 bg-black/40 p-2">
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[76vh] w-auto max-w-full object-contain"
+      />
+    </div>
+    <p
+      id="lightbox-caption"
+      class="mt-3 font-body text-xs sm:text-sm text-white/75 text-center max-w-3xl"
+    ></p>
+  </div>
+</BaseLayout>
+
+<script>
+  const tabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-snapshot-tab]"),
+  );
+  const panels = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-snapshot-panel]"),
+  );
+  const activeLabel = document.getElementById("snapshot-active-label");
+  const zoomBtn = document.getElementById("snapshot-zoom-btn");
+  const zoomTriggers = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-zoom-trigger]"),
+  );
+
+  const lightbox = document.getElementById("snapshot-lightbox");
+  const lightboxImg = document.getElementById(
+    "lightbox-img",
+  ) as HTMLImageElement | null;
+  const lightboxLabel = document.getElementById("lightbox-label");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
+
+  let activeIndex = 0;
+
+  function setActiveSnapshot(index: number) {
+    if (tabs.length === 0) return;
+    activeIndex = (index + tabs.length) % tabs.length;
+
+    tabs.forEach((tab, idx) => {
+      const isSelected = idx === activeIndex;
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.classList.toggle("border-workbench-accent", isSelected);
+      tab.classList.toggle("bg-workbench-surface", isSelected);
+      tab.classList.toggle("text-workbench-accent", isSelected);
+      tab.classList.toggle("border-workbench-border", !isSelected);
+      tab.classList.toggle("bg-workbench-surface/20", !isSelected);
+      tab.classList.toggle("text-workbench-muted", !isSelected);
+    });
+
+    panels.forEach((panel, idx) => {
+      panel.classList.toggle("hidden", idx !== activeIndex);
+    });
+
+    if (activeLabel && tabs[activeIndex]) {
+      activeLabel.textContent = tabs[activeIndex].textContent?.trim() ?? "";
+    }
+
+    if (lightbox && !lightbox.classList.contains("hidden")) {
+      syncLightbox();
+    }
+  }
+
+  function syncLightbox() {
+    const panel = panels[activeIndex];
+    const img = panel?.querySelector("img");
+    const caption = panel?.querySelector("figcaption");
+    if (lightboxImg && img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+    }
+    if (lightboxLabel && tabs[activeIndex]) {
+      lightboxLabel.textContent = `${tabs[activeIndex].textContent?.trim() ?? ""} (${activeIndex + 1} / ${tabs.length})`;
+    }
+    if (lightboxCaption && caption) {
+      lightboxCaption.textContent = caption.textContent?.trim() ?? "";
+    }
+  }
+
+  function openLightbox(index = activeIndex) {
+    setActiveSnapshot(index);
+    syncLightbox();
+    if (lightbox) {
+      lightbox.classList.remove("hidden");
+      lightbox.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeLightbox() {
+    if (lightbox) {
+      lightbox.classList.add("hidden");
+      lightbox.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => setActiveSnapshot(idx));
+  });
+
+  zoomBtn?.addEventListener("click", () => openLightbox(activeIndex));
+  zoomTriggers.forEach((trigger, idx) => {
+    trigger.addEventListener("click", () => openLightbox(idx));
+  });
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", () =>
+    setActiveSnapshot(activeIndex - 1),
+  );
+  lightboxNext?.addEventListener("click", () =>
+    setActiveSnapshot(activeIndex + 1),
+  );
+
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (!lightbox || lightbox.classList.contains("hidden")) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") setActiveSnapshot(activeIndex - 1);
+    if (event.key === "ArrowRight") setActiveSnapshot(activeIndex + 1);
+  });
+</script>
