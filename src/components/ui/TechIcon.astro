@@ -9,13 +9,13 @@ interface Props {
   size?: number | string;
 }
 
-const { name, variant = 'light', class: className = 'w-5 h-5', size } = Astro.props;
+const { name, variant = 'light', class: className = 'size-5', size } = Astro.props;
 const svgContent = getTechIconSvg(name, variant);
 ---
 
 {svgContent ? (
   <span 
-    class:list={["inline-flex items-center justify-center shrink-0 [&>svg]:w-full [&>svg]:h-full [&>svg]:block", className]}
+    class:list={["inline-flex items-center justify-center shrink-0 [&>svg]:size-full [&>svg]:block", className]}
     style={size ? { width: typeof size === 'number' ? `${size}px` : size, height: typeof size === 'number' ? `${size}px` : size } : undefined}
     set:html={svgContent}
     aria-hidden="true"
