@@ -3,21 +3,25 @@
 import DeckSpectrumTuner from './DeckSpectrumTuner.astro';
 import { withBase } from '../../utils/url';
 
+const pathname = Astro.url.pathname;
+const isProductsRoute = pathname.includes('/products');
+const isProjectShowcaseRoute = pathname.includes('/projects/');
+
 const navLinks = [
-  { label: 'About', href: withBase('/#about') },
-  { label: 'Experience', href: withBase('/#experience') },
-  { label: 'Skills', href: withBase('/#skills') },
-  { label: 'Projects', href: withBase('/#projects') },
-  { label: 'Products', href: withBase('/products') }
+  { label: 'About', href: withBase('/#about'), active: false },
+  { label: 'Experience', href: withBase('/#experience'), active: false },
+  { label: 'Skills', href: withBase('/#skills'), active: false },
+  { label: 'Projects', href: withBase('/#projects'), active: isProjectShowcaseRoute },
+  { label: 'Products', href: withBase('/products'), active: isProductsRoute }
 ];
 ---
 
 <header class="fixed top-0 left-0 w-full z-50 bg-workbench-bg border-b border-workbench-border h-16">
-  <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between border-l border-r border-workbench-border">
+  <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between border-x border-workbench-border">
 
     <!-- Logo / Identity -->
     <a href={withBase('/')} class="flex items-center gap-2.5 group">
-      <img src={withBase('/altera-logo.svg')} alt="Altera Deck" class="w-6 h-6 select-none shrink-0" width="24" height="24" />
+      <img src={withBase('/altera-logo.svg')} alt="Altera Deck" class="size-6 select-none shrink-0" width="24" height="24" />
       <span class="font-display font-bold text-lg tracking-tight text-workbench-text lowercase">
         altera<span class="text-workbench-accent">.deck</span>
       </span>
@@ -26,13 +30,19 @@ const navLinks = [
     <!-- Right Controls: Navigation + Spectrum Tuner -->
     <div class="flex items-center h-full gap-3 sm:gap-6">
       <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center h-full">
+      <nav class="hidden md:flex items-center h-full" aria-label="Main navigation">
         <ul class="flex items-center h-full">
           {navLinks.map((link) => (
             <li class="h-full border-l border-workbench-border last:border-r">
               <a
                 href={link.href}
-                class="h-full flex items-center px-3.5 lg:px-5 font-mono text-xs uppercase tracking-widest text-workbench-muted hover:text-workbench-accent hover:bg-workbench-surface transition-colors duration-200 ease-out"
+                aria-current={link.active ? 'page' : undefined}
+                class:list={[
+                  'relative h-full flex items-center px-3.5 lg:px-5 font-mono text-xs uppercase tracking-widest transition-colors duration-200 ease-out',
+                  link.active
+                    ? 'text-workbench-accent bg-workbench-surface/40 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-workbench-accent'
+                    : 'text-workbench-muted hover:text-workbench-accent hover:bg-workbench-surface',
+                ]}
               >
                 {link.label}
               </a>
@@ -42,53 +52,86 @@ const navLinks = [
       </nav>
 
       <!-- Chromatic Deck Spectrum Tuner -->
-      <DeckSpectrumTuner />
+      <DeckSpectrumTuner mode="header" />
 
       <!-- Mobile Navigation Toggle -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 text-workbench-text border border-workbench-border flex items-center justify-center hover:bg-workbench-surface transition-colors duration-200 ease-out">
-        <span class="font-mono text-xs uppercase tracking-widest">Menu</span>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden px-3 py-2 text-workbench-text border border-workbench-border flex items-center justify-center hover:bg-workbench-surface transition-colors duration-200 ease-out cursor-pointer"
+      >
+        <span id="mobile-menu-label" class="font-mono text-xs uppercase tracking-widest">Menu</span>
       </button>
     </div>
 
   </div>
 
   <!-- Mobile Menu Dropdown -->
-  <div id="mobile-menu" class="hidden absolute top-16 left-0 w-full h-[calc(100vh-4rem)] bg-workbench-bg border-b border-workbench-border flex-col shadow-2xl z-40 overflow-y-auto">
-    <nav class="flex flex-col w-full h-full max-w-7xl mx-auto px-6 border-l border-r border-workbench-border pb-8">
+  <div id="mobile-menu" class="hidden absolute top-16 left-0 w-full h-[calc(100dvh-4rem)] bg-workbench-bg border-b border-workbench-border flex-col shadow-2xl z-40 overflow-y-auto">
+    <nav class="flex flex-col justify-between size-full max-w-7xl mx-auto px-6 border-x border-workbench-border pb-8" aria-label="Mobile navigation">
       <ul class="flex flex-col w-full mt-4">
         {navLinks.map((link) => (
           <li class="w-full border-b border-workbench-border last:border-b-0">
             <a
               href={link.href}
-              class="mobile-link block w-full py-5 px-2 font-mono text-base uppercase tracking-widest text-workbench-muted hover:text-workbench-accent hover:bg-workbench-surface transition-colors duration-200 ease-out"
+              aria-current={link.active ? 'page' : undefined}
+              class:list={[
+                'mobile-link block w-full py-5 px-2 font-mono text-base uppercase tracking-widest transition-colors duration-200 ease-out',
+                link.active
+                  ? 'text-workbench-accent bg-workbench-surface/40'
+                  : 'text-workbench-muted hover:text-workbench-accent hover:bg-workbench-surface',
+              ]}
             >
               {link.label}
             </a>
           </li>
         ))}
       </ul>
+
+      <!-- Mobile Spectrum Tuner -->
+      <div class="pt-6 border-t border-workbench-border flex items-center justify-between gap-4">
+        <span class="font-mono text-xs uppercase tracking-widest text-workbench-muted">
+          // Accent Deck
+        </span>
+        <DeckSpectrumTuner mode="drawer" />
+      </div>
     </nav>
   </div>
 </header>
 
 <script>
-  // Simple client-side script for mobile menu toggle
   const btn = document.getElementById('mobile-menu-btn');
+  const label = document.getElementById('mobile-menu-label');
   const menu = document.getElementById('mobile-menu');
   const links = document.querySelectorAll('.mobile-link');
 
+  function setMenuOpen(isOpen: boolean) {
+    if (!btn || !menu) return;
+    menu.classList.toggle('hidden', !isOpen);
+    menu.classList.toggle('flex', isOpen);
+    btn.setAttribute('aria-expanded', String(isOpen));
+    if (label) {
+      label.textContent = isOpen ? 'Close' : 'Menu';
+    }
+  }
+
   if (btn && menu) {
     btn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
-      menu.classList.toggle('flex');
+      const isCurrentlyHidden = menu.classList.contains('hidden');
+      setMenuOpen(isCurrentlyHidden);
     });
 
-    // Close menu when a link is clicked
-    links.forEach(link => {
-      link.addEventListener('click', () => {
-        menu.classList.add('hidden');
-        menu.classList.remove('flex');
-      });
+    links.forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+        setMenuOpen(false);
+        btn.focus();
+      }
     });
   }
 </script>
