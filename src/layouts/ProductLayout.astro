@@ -1,5 +1,6 @@
 ---
 // src/layouts/ProductLayout.astro
+import defaultOgImage from '../assets/projects/circly/circly-desktop-dark.png';
 import '../styles/global.css';
 import { withBase } from '../utils/url';
 
@@ -12,7 +13,7 @@ interface Props {
 const {
   title,
   description = "A product by Syifa Maulaya.",
-  image = "/projects/circly/circly-desktop-dark.png"
+  image = defaultOgImage.src
 } = Astro.props;
 
 const ogImageUrl = /^https?:\/\//.test(image)

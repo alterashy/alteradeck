@@ -1,9 +1,22 @@
 // src/data/projects.ts
+import type { ImageMetadata } from 'astro';
+
+import circlyDesktopDark from '../assets/projects/circly/circly-desktop-dark.png';
+import circlyDesktopLight from '../assets/projects/circly/circly-desktop-light.png';
+import circlyMobileFeed from '../assets/projects/circly/circly-mobile-feed.png';
+import circlyProfile from '../assets/projects/circly/circly-profile.png';
+import circlyThreadDetail from '../assets/projects/circly/circly-thread-detail.png';
+import mdforgeDashboardDark from '../assets/projects/mdforge/02-dashboard-hero-dark.png';
+import mdforgeDashboardLight from '../assets/projects/mdforge/01-dashboard-hero-light.png';
+import mdforgeDashboardTemplates from '../assets/projects/mdforge/03-dashboard-templates-light.png';
+import mdforgeEditorExportModal from '../assets/projects/mdforge/08-editor-export-modal.png';
+import mdforgeEditorKatexDark from '../assets/projects/mdforge/07-editor-katex-dark.png';
+import mdforgeEditorMermaidLight from '../assets/projects/mdforge/06-editor-mermaid-light.png';
 
 export interface ProjectSnapshot {
   id: string;
   label: string;
-  src: string;
+  src: ImageMetadata;
   alt: string;
   caption: string;
   device?: 'desktop' | 'mobile';
@@ -85,7 +98,7 @@ export const projects: Project[] = [
         {
           id: 'desktop-dark',
           label: 'Desktop Dark',
-          src: '/projects/circly/circly-desktop-dark.png',
+          src: circlyDesktopDark,
           alt: 'Circly desktop home feed in dark theme',
           caption: 'Main For You and Following feed with sidebar navigation, post actions, and discovery panel in dark mode.',
           device: 'desktop'
@@ -93,7 +106,7 @@ export const projects: Project[] = [
         {
           id: 'desktop-light',
           label: 'Desktop Light',
-          src: '/projects/circly/circly-desktop-light.png',
+          src: circlyDesktopLight,
           alt: 'Circly desktop home feed in light theme',
           caption: 'Clean light mode theme with matching layout and readable typography across every screen.',
           device: 'desktop'
@@ -101,7 +114,7 @@ export const projects: Project[] = [
         {
           id: 'thread-detail',
           label: 'Thread Detail',
-          src: '/projects/circly/circly-thread-detail.png',
+          src: circlyThreadDetail,
           alt: 'Circly nested thread detail and chained loops view',
           caption: 'Multi part thread posts and nested reply conversations connected in a single thread view.',
           device: 'desktop'
@@ -109,7 +122,7 @@ export const projects: Project[] = [
         {
           id: 'profile',
           label: 'Profile & Graph',
-          src: '/projects/circly/circly-profile.png',
+          src: circlyProfile,
           alt: 'Circly user profile and social graph view',
           caption: 'User profile page showing bio details, followers, following, mutual connections, and posts.',
           device: 'desktop'
@@ -117,7 +130,7 @@ export const projects: Project[] = [
         {
           id: 'mobile-feed',
           label: 'Mobile Feed',
-          src: '/projects/circly/circly-mobile-feed.png',
+          src: circlyMobileFeed,
           alt: 'Circly responsive mobile feed layout',
           caption: 'Mobile layout with bottom navigation and compact post cards designed for smaller screens.',
           device: 'mobile'
@@ -222,7 +235,7 @@ export const projects: Project[] = [
         {
           id: 'editor-mermaid-light',
           label: 'Editor + Mermaid',
-          src: '/projects/mdforge/06-editor-mermaid-light.png',
+          src: mdforgeEditorMermaidLight,
           alt: 'MDForge split editor with live Mermaid diagram rendering in light theme',
           caption: 'Resizable CodeMirror 6 editor next to a live A4 preview rendering crisp Mermaid vector diagrams.',
           device: 'desktop'
@@ -230,7 +243,7 @@ export const projects: Project[] = [
         {
           id: 'editor-katex-dark',
           label: 'Editor + KaTeX Dark',
-          src: '/projects/mdforge/07-editor-katex-dark.png',
+          src: mdforgeEditorKatexDark,
           alt: 'MDForge dark theme editor showing KaTeX LaTeX math formulas',
           caption: 'Dark writing theme with VS Code syntax highlighting and live KaTeX math formulas.',
           device: 'desktop'
@@ -238,7 +251,7 @@ export const projects: Project[] = [
         {
           id: 'editor-export-modal',
           label: 'Export Modal',
-          src: '/projects/mdforge/08-editor-export-modal.png',
+          src: mdforgeEditorExportModal,
           alt: 'MDForge export options dialog for PDF, HTML, and Markdown',
           caption: 'Export dialog to choose paper size (A4 or US Letter), margin presets, and output format.',
           device: 'desktop'
@@ -246,7 +259,7 @@ export const projects: Project[] = [
         {
           id: 'dashboard-light',
           label: 'Dashboard Light',
-          src: '/projects/mdforge/01-dashboard-hero-light.png',
+          src: mdforgeDashboardLight,
           alt: 'MDForge dashboard hero in light mode',
           caption: 'Home dashboard with saved draft recovery and quick access to the editor.',
           device: 'desktop'
@@ -254,7 +267,7 @@ export const projects: Project[] = [
         {
           id: 'dashboard-dark',
           label: 'Dashboard Dark',
-          src: '/projects/mdforge/02-dashboard-hero-dark.png',
+          src: mdforgeDashboardDark,
           alt: 'MDForge dashboard hero in dark mode',
           caption: 'Dark theme for comfortable reading while keeping exported PDFs on clean white paper.',
           device: 'desktop'
@@ -262,7 +275,7 @@ export const projects: Project[] = [
         {
           id: 'dashboard-templates',
           label: 'Starter Templates',
-          src: '/projects/mdforge/03-dashboard-templates-light.png',
+          src: mdforgeDashboardTemplates,
           alt: 'MDForge starter templates library',
           caption: 'Ready to use templates for technical specs, academic papers, resumes, and meeting notes.',
           device: 'desktop'

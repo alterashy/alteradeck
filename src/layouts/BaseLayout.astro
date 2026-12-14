@@ -1,4 +1,5 @@
 ---
+import defaultOgImage from "../assets/projects/circly/circly-desktop-dark.png";
 import Footer from "../components/layout/Footer.astro";
 import Header from "../components/layout/Header.astro";
 import "../styles/global.css";
@@ -13,7 +14,7 @@ interface Props {
 const {
   title,
   description = "A personal portfolio and product landing page.",
-  image = "/projects/circly/circly-desktop-dark.png",
+  image = defaultOgImage.src,
 } = Astro.props;
 
 const ogImageUrl = /^https?:\/\//.test(image)

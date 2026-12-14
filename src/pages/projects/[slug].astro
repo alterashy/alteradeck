@@ -1,5 +1,6 @@
 ---
 // src/pages/projects/[slug].astro
+import { getImage, Picture } from "astro:assets";
 import TechIcon from "../../components/ui/TechIcon.astro";
 import {
   projects,
@@ -27,7 +28,30 @@ interface Props {
 const { project } = Astro.props;
 const { showcase } = project;
 const firstSnapshot = showcase.snapshots[0];
-const ogImage = firstSnapshot?.src;
+const ogImage = firstSnapshot?.src.src;
+const optimizedSnapshots = await Promise.all(
+  showcase.snapshots.map(async (snap, index) => {
+    const targetWidths =
+      snap.device === "mobile" ? [340, 680] : [640, 1024, 1440];
+    const widths = targetWidths.filter((w) => w < snap.src.width);
+    widths.push(snap.src.width);
+    const sizes =
+      snap.device === "mobile"
+        ? "(max-width: 640px) 100vw, 340px"
+        : "(max-width: 1280px) 100vw, 1180px";
+
+    if (index === 0) {
+      return { snap, widths, sizes, avif: null, webp: null };
+    }
+
+    const [avif, webp] = await Promise.all([
+      getImage({ src: snap.src, format: "avif", widths, sizes }),
+      getImage({ src: snap.src, format: "webp", widths, sizes }),
+    ]);
+
+    return { snap, widths, sizes, avif, webp };
+  }),
+);
 ---
 
 <BaseLayout
@@ -188,7 +212,7 @@ const ogImage = firstSnapshot?.src;
 
           <!-- Image Viewport -->
           <div class="p-4 sm:p-6 md:p-8 bg-workbench-bg/60 flex items-center justify-center min-h-75 sm:min-h-105">
-            {showcase.snapshots.map((snap, index) => (
+            {optimizedSnapshots.map(({ snap, widths, sizes, avif, webp }, index) => (
               <figure
                 data-snapshot-panel={index}
                 class:list={[
@@ -205,12 +229,39 @@ const ogImage = firstSnapshot?.src;
                   ]}
                   aria-label={`Open full-size preview of ${snap.label}`}
                 >
-                  <img
-                    src={withBase(snap.src)}
-                    alt={snap.alt}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    class="w-full h-auto block"
-                  />
+                  {index === 0 ? (
+                    <Picture
+                      src={snap.src}
+                      alt={snap.alt}
+                      formats={["avif", "webp"]}
+                      widths={widths}
+                      sizes={sizes}
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-auto block"
+                    />
+                  ) : (
+                    <picture>
+                      {avif && (
+                        <source
+                          type="image/avif"
+                          data-srcset={avif.srcSet.attribute}
+                          sizes={sizes}
+                        />
+                      )}
+                      <img
+                        data-src={webp?.src}
+                        data-srcset={webp?.srcSet.attribute}
+                        sizes={sizes}
+                        width={webp?.attributes.width}
+                        height={webp?.attributes.height}
+                        alt={snap.alt}
+                        decoding="async"
+                        data-image-component
+                        class="w-full h-auto block"
+                      />
+                    </picture>
+                  )}
                 </button>
                 <figcaption class="mt-4 font-body text-xs sm:text-sm text-workbench-muted text-center max-w-2xl">
                   {snap.caption}
@@ -394,8 +445,9 @@ const ogImage = firstSnapshot?.src;
     <div class="w-full max-w-6xl max-h-[80vh] overflow-auto flex items-center justify-center border border-white/15 bg-black/40 p-2">
       <img
         id="lightbox-img"
-        src=""
         alt=""
+        decoding="async"
+        data-image-component
         class="max-h-[76vh] w-auto max-w-full object-contain"
       />
     </div>
@@ -447,7 +499,29 @@ const ogImage = firstSnapshot?.src;
     });
 
     panels.forEach((panel, idx) => {
-      panel.classList.toggle("hidden", idx !== activeIndex);
+      const isActive = idx === activeIndex;
+      const img = panel.querySelector<HTMLImageElement>("img");
+      if (isActive) {
+        panel
+          .querySelectorAll<HTMLSourceElement>("source[data-srcset]")
+          .forEach((source) => {
+            if (source.dataset.srcset && !source.getAttribute("srcset")) {
+              source.srcset = source.dataset.srcset;
+            }
+          });
+        if (img) {
+          img.loading = "lazy";
+          if (img.dataset.srcset && !img.getAttribute("srcset")) {
+            img.srcset = img.dataset.srcset;
+          }
+          if (img.dataset.src && !img.getAttribute("src")) {
+            img.src = img.dataset.src;
+          }
+        }
+      } else if (img) {
+        img.removeAttribute("loading");
+      }
+      panel.classList.toggle("hidden", !isActive);
     });
 
     if (activeLabel && tabs[activeIndex]) {
@@ -464,7 +538,7 @@ const ogImage = firstSnapshot?.src;
     const img = panel?.querySelector("img");
     const caption = panel?.querySelector("figcaption");
     if (lightboxImg && img) {
-      lightboxImg.src = img.src;
+      lightboxImg.src = img.currentSrc || img.src;
       lightboxImg.alt = img.alt;
     }
     if (lightboxLabel && tabs[activeIndex]) {
