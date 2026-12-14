@@ -1,67 +1,264 @@
 ---
 // src/components/layout/ExperienceSection.astro
+import TechIcon from "../ui/TechIcon.astro";
 
-const experiences = [
+interface ExperienceProject {
+  title: string;
+  description: string;
+  stack: string[];
+}
+
+interface ExperienceItem {
+  role: string;
+  company: string;
+  date: string;
+  status: "active" | "completed";
+  description: string;
+  projects: ExperienceProject[];
+}
+
+const experiences: ExperienceItem[] = [
   {
-    role: "Independent Software Engineer",
+    role: "Independent Full Stack Engineer",
     company: "Independent Maker",
-    date: "August 2026 to Present",
-    description: "Building web applications and tools from scratch. Handling system design, backend APIs, database architecture, and frontend deployment.",
+    date: "June 2026 — Present",
+    status: "active",
+    description:
+      "Building web applications and tools from scratch. Handling system design, backend APIs, database architecture, and frontend deployment.",
     projects: [
-      "Building standalone web products using modern TypeScript and Node.js ecosystems.",
-      "Creating fast, search optimized web pages with automated deployment pipelines."
-    ]
+      {
+        title: "Standalone Web Products",
+        description:
+          "Building standalone web products from scratch using modern TypeScript and Node.js ecosystems.",
+        stack: ["TypeScript", "Node.js"],
+      },
+      {
+        title: "Automated Web Delivery",
+        description:
+          "Creating fast, search-optimized web pages backed by automated deployment pipelines.",
+        stack: ["Astro", "CI/CD"],
+      },
+    ],
+  },
+  {
+    role: "Full Stack Developer (Freelance)",
+    company: "AI Clinic Chatbot / RAG",
+    date: "Aug 2026 — Oct 2026",
+    status: "completed",
+    description:
+      "Developed the infrastructure, FastAPI backend, and Next.js frontend for an AI-powered healthcare chatbot with RAG integration and secure access controls.",
+    projects: [
+      {
+        title: "Healthcare Chatbot Platform",
+        description:
+          "Developed the infrastructure, FastAPI backend, and Next.js frontend for an AI-powered healthcare chatbot.",
+        stack: ["FastAPI", "Next.js", "Docker"],
+      },
+      {
+        title: "RAG & Access Control Integration",
+        description:
+          "Integrated existing RAG services, PostgreSQL/pgvector, role-based access control, and secure webhooks.",
+        stack: ["RAG", "PostgreSQL", "pgvector"],
+      },
+    ],
   },
   {
     role: "Full Stack Engineer",
     company: "Widya Robotics",
-    date: "October 2025 to August 2026",
-    description: "Built full stack web applications for AI powered industrial monitoring and healthcare products. Containerized and operated multiservice stacks in production.",
+    date: "Oct 2025 — Aug 2026",
+    status: "completed",
+    description:
+      "Developed and maintained full-stack applications for industrial monitoring and AI-powered systems, covering backend services, frontend dashboards, real-time data pipelines, and infrastructure integration.",
     projects: [
-      "AI Quality Control System: Designed a microservices system using TimescaleDB and Redis Streams for high throughput event processing.",
-      "AI Smart Factory Counting System: Developed a production backend with NestJS, MQTT for IoT integration, and Next.js frontend with live streaming.",
-      "AI Clinic Chatbot and RAG: Built an application around a retrieval engine using FastAPI, Next.js, and PostgreSQL with pgvector.",
-      "AI Conveyor Sack Counting System: Rebuilt a legacy system into a modular multiservice architecture using Next.js and PostgreSQL."
-    ]
-  }
+      {
+        title: "AI Smart-Factory Counting System | Food Manufacturing",
+        description:
+          "Designed a production microservices system with NestJS, TypeORM, PostgreSQL, Redis, and Socket.IO. Integrated computer-vision detections with MQTT factory-floor alerts and built a Next.js dashboard with live HLS streaming, snapshots, and PDF/Excel report exports.",
+        stack: ["NestJS", "TypeORM", "PostgreSQL", "Redis", "Socket.IO", "MQTT", "Next.js"],
+      },
+      {
+        title: "AI Conveyor Sack-Counting System | Fertilizer Manufacturing",
+        description:
+          "Took over and troubleshot an existing production application across React, NestJS, PostgreSQL, Redis, and YOLO, then rebuilt it into a modular multi-service system with a Next.js frontend, Konva-based ROI configuration, and PostgreSQL.",
+        stack: ["Next.js", "NestJS", "PostgreSQL", "Redis", "YOLO"],
+      },
+      {
+        title: "AI Vision Monitoring & Demonstration Platform (PoC)",
+        description:
+          "Developed a reusable proof-of-concept platform for AI-vision demos and client discovery, integrating RTSP camera health checks, AI-worker controls, MQTT device actuation, and Redis-based counters.",
+        stack: ["NestJS", "Next.js", "RTSP/HLS", "MQTT", "Redis"],
+      },
+      {
+        title: "Corporate Website & Camera Testing Tooling",
+        description:
+          "Developed a bilingual Indonesian/English marketing website using Next.js and created Docker-based mock-camera tooling using MediaMTX, FFmpeg, and a Flask mock ISAPI service for testing camera-dependent AI features.",
+        stack: ["Next.js", "Docker", "MediaMTX", "FFmpeg"],
+      },
+    ],
+  },
 ];
 ---
 
-<section id="experience" class="w-full max-w-7xl mx-auto px-6 py-24 border-l border-r border-b border-workbench-border">
-  <div class="flex items-center gap-4 mb-12">
-    <div class="h-px w-8 bg-workbench-accent"></div>
-    <span class="font-mono text-xs tracking-widest text-workbench-accent uppercase">
-      // 02. Experience Log
-    </span>
+<section
+  id="experience"
+  class="w-full max-w-7xl mx-auto px-6 py-24 border-l border-r border-b border-workbench-border"
+>
+  <!-- Section Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-12 pb-6 border-b border-workbench-border/60">
+    <div class="flex items-center gap-4">
+      <div class="h-px w-8 bg-workbench-accent"></div>
+      <span class="font-mono text-xs tracking-widest text-workbench-accent uppercase">
+        // 02. Experience Log
+      </span>
+    </div>
+    <div class="font-mono text-xs text-workbench-muted flex items-center gap-2">
+      <span>CAREER TIMELINE</span>
+      <span class="text-workbench-accent font-bold">
+        [ {String(experiences.length).padStart(2, "0")} ]
+      </span>
+    </div>
   </div>
 
-  <div class="flex flex-col gap-12">
-    {experiences.map((exp) => (
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-        <!-- Date / Meta -->
-        <div class="md:col-span-3 pt-1">
-          <span class="font-mono text-sm text-workbench-muted">{exp.date}</span>
-        </div>
-        
-        <!-- Content -->
-        <div class="md:col-span-9 flex flex-col">
-          <h3 class="text-2xl font-display font-bold text-workbench-text mb-1">{exp.role}</h3>
-          <span class="text-lg font-display text-workbench-accent mb-4">{exp.company}</span>
-          
-          <p class="text-workbench-muted font-body mb-6 leading-relaxed">
-            {exp.description}
-          </p>
-          
-          <ul class="flex flex-col gap-4">
-            {exp.projects.map(project => (
-              <li class="flex items-start gap-3">
-                <div class="mt-2 w-1.5 h-1.5 rounded-none bg-workbench-border shrink-0"></div>
-                <span class="text-workbench-muted font-body leading-relaxed">{project}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    ))}
+  <!-- Workbench Timeline -->
+  <div class="relative flex flex-col gap-8">
+    <!-- Continuous Vertical Rail -->
+    <div
+      class="absolute left-[9px] top-6 bottom-6 w-px bg-workbench-border pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    {experiences.map((exp) => {
+      const isActive = exp.status === "active";
+
+      return (
+        <article class="relative pl-8 sm:pl-10 group/entry">
+          <!-- Timeline Node -->
+          {isActive ? (
+            <div
+              class="absolute left-0 top-[12px] w-[19px] h-[19px] bg-workbench-bg border border-workbench-accent flex items-center justify-center z-10"
+              aria-hidden="true"
+            >
+              <span class="w-2 h-2 bg-workbench-accent"></span>
+              <span class="absolute inset-0 border border-workbench-accent/50 animate-ping motion-reduce:animate-none"></span>
+            </div>
+          ) : (
+            <div
+              class="absolute left-0 top-[12px] w-[19px] h-[19px] bg-workbench-bg border border-workbench-border group-hover/entry:border-workbench-accent flex items-center justify-center z-10 transition-colors duration-200"
+              aria-hidden="true"
+            >
+              <span class="w-1.5 h-1.5 bg-workbench-border group-hover/entry:bg-workbench-accent transition-colors duration-200"></span>
+            </div>
+          )}
+
+          <!-- Horizontal Connector Tick -->
+          <div
+            class="hidden sm:block absolute left-[19px] top-[21px] w-5 h-px bg-workbench-border group-hover/entry:bg-workbench-accent/60 transition-colors duration-200 pointer-events-none"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Framed Role Card -->
+          <div class="bg-workbench-surface/20 border border-workbench-border group-hover/entry:border-workbench-accent/50 transition-colors duration-200">
+            <!-- Top Metadata Strip -->
+            <div class="px-5 sm:px-6 py-3 bg-workbench-surface/40 border-b border-workbench-border/60 flex flex-wrap items-center justify-between gap-2">
+              {isActive ? (
+                <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-workbench-text">
+                  <span
+                    class="w-1.5 h-1.5 bg-workbench-accent"
+                    aria-hidden="true"
+                  ></span>
+                  Active
+                </span>
+              ) : (
+                <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-workbench-muted">
+                  <span
+                    class="w-1.5 h-1.5 bg-workbench-border"
+                    aria-hidden="true"
+                  ></span>
+                  Completed
+                </span>
+              )}
+
+              <span class="font-mono text-xs text-workbench-muted">
+                {exp.date}
+              </span>
+            </div>
+
+            <!-- Role Summary Body -->
+            <div class="p-5 sm:p-6">
+              <h3 class="text-xl sm:text-2xl font-display font-bold text-workbench-text mb-1">
+                {exp.role}
+              </h3>
+              <p class="text-base sm:text-lg font-display font-medium text-workbench-accent mb-4">
+                {exp.company}
+              </p>
+              <p class="text-workbench-muted font-body text-sm sm:text-base leading-relaxed">
+                {exp.description}
+              </p>
+            </div>
+
+            <!-- Collapsible Deliverables -->
+            <details class="group/details border-t border-workbench-border/60">
+              <summary class="flex items-center justify-between gap-4 px-5 sm:px-6 py-3.5 bg-workbench-surface/25 hover:bg-workbench-surface/45 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-workbench-accent transition-colors duration-200">
+                <span class="font-mono text-xs uppercase tracking-wider text-workbench-muted group-hover/details:text-workbench-text transition-colors duration-200">
+                  Key Deliverables
+                  <span class="text-workbench-accent ml-1">
+                    ({exp.projects.length})
+                  </span>
+                </span>
+                <span class="inline-flex items-center gap-2 font-mono text-xs text-workbench-accent shrink-0">
+                  <span class="group-open/details:hidden">Show details</span>
+                  <span class="hidden group-open/details:inline">
+                    Hide details
+                  </span>
+                  <svg
+                    class="w-3.5 h-3.5 transition-transform duration-200 group-open/details:rotate-180"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 6l4 4 4-4"
+                      stroke-linecap="square"
+                      stroke-linejoin="miter"
+                    />
+                  </svg>
+                </span>
+              </summary>
+
+              <div class="px-5 sm:px-6 py-2 bg-workbench-bg/30 border-t border-workbench-border/40">
+                <ul class="divide-y divide-workbench-border/40">
+                  {exp.projects.map((project) => (
+                    <li class="py-4 first:pt-3 last:pb-3 flex items-start gap-3">
+                      <span
+                        class="mt-2 w-1.5 h-1.5 bg-workbench-accent/80 shrink-0"
+                        aria-hidden="true"
+                      ></span>
+                      <div class="flex-1 min-w-0">
+                        <h4 class="font-display font-semibold text-sm sm:text-base text-workbench-text mb-1">
+                          {project.title}
+                        </h4>
+                        <p class="font-body text-sm text-workbench-muted leading-relaxed mb-3">
+                          {project.description}
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                          {project.stack.map((tech) => (
+                            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-workbench-surface/70 border border-workbench-border/80 font-mono text-[11px] text-workbench-muted hover:text-workbench-text hover:border-workbench-accent/40 transition-colors duration-200">
+                              <TechIcon name={tech} class="w-3 h-3" />
+                              <span>{tech}</span>
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          </div>
+        </article>
+      );
+    })}
   </div>
 </section>
