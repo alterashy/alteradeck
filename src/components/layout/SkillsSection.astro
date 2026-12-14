@@ -69,35 +69,40 @@ const architecturalPillars = [
 ];
 ---
 
-<section id="skills" class="w-full max-w-7xl mx-auto px-6 py-24 border-l border-r border-b border-workbench-border">
-  <!-- Section Eyebrow -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-workbench-border/60">
-    <div class="flex items-center gap-4">
-      <div class="h-px w-8 bg-workbench-accent"></div>
-      <span class="font-mono text-xs tracking-widest text-workbench-accent uppercase">
-        // 03. Technical Stack
-      </span>
+<section id="skills" class="w-full max-w-7xl mx-auto px-6 py-24 border-x border-b border-workbench-border">
+  <!-- Section Header -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-workbench-border/60">
+    <div>
+      <div class="flex items-center gap-4 mb-3">
+        <div class="h-px w-8 bg-workbench-accent"></div>
+        <span class="font-mono text-xs tracking-widest text-workbench-accent uppercase">
+          // 03. Capabilities
+        </span>
+      </div>
+      <h2 class="text-3xl md:text-4xl font-display font-bold text-workbench-text">
+        Technical Stack
+      </h2>
     </div>
     <div class="flex items-center gap-3 text-xs font-mono text-workbench-muted">
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-workbench-surface border border-workbench-border">
-        <span class="w-2 h-2 bg-emerald-500"></span>
+      <span class="inline-flex items-center gap-2 px-2.5 py-1 bg-workbench-surface/40 border border-workbench-border">
+        <span class="size-1.5 bg-workbench-accent" aria-hidden="true"></span>
         <span>PRODUCTION VERIFIED</span>
       </span>
-      <span class="hidden md:inline text-workbench-border">•</span>
+      <span class="hidden md:inline text-workbench-border">/</span>
       <span class="hidden md:inline text-workbench-muted">4 DOMAINS</span>
     </div>
   </div>
 
-  <!-- Primary Daily Drivers Ribbon (Simplified) -->
-  <div class="mb-10 p-4 sm:p-5 bg-workbench-surface/30 border border-workbench-border">
+  <!-- Primary Daily Drivers Ribbon -->
+  <div class="mb-8 px-5 py-4 bg-workbench-surface/25 border border-workbench-border">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <div class="flex items-center gap-2 text-workbench-muted font-mono text-xs uppercase tracking-wider shrink-0">
-        <span class="text-workbench-accent font-bold">// CORE STACK:</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2.5">
+      <span class="text-workbench-accent font-mono text-xs font-bold uppercase tracking-wider shrink-0">
+        // Core Stack:
+      </span>
+      <div class="flex flex-wrap items-center gap-2">
         {primaryDrivers.map((driver) => (
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-workbench-surface/80 border border-workbench-border hover:border-workbench-accent/50 transition-colors duration-200 ease-out">
-            <TechIcon name={driver} class="w-4 h-4" />
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-workbench-surface/70 border border-workbench-border hover:border-workbench-accent/50 transition-colors duration-200 ease-out">
+            <TechIcon name={driver} class="size-4" />
             <span class="font-display font-medium text-xs text-workbench-text">{driver}</span>
           </div>
         ))}
@@ -105,28 +110,26 @@ const architecturalPillars = [
     </div>
   </div>
 
-  <!-- 4 Compact Pillars (Backend, Frontend, Databases, Infra side-by-side) -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+  <!-- 4 Framed Pillars (Clean hairline-divided rows, zero nested box clutter) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
     {architecturalPillars.map((pillar) => (
-      <div class="flex flex-col bg-workbench-surface/20 border border-workbench-border p-5 hover:border-workbench-accent/60 hover:bg-workbench-surface/35 transition-colors duration-200 ease-out group">
-        <!-- Pillar Header -->
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-workbench-border/60">
-          <h3 class="font-display font-bold text-lg text-workbench-text group-hover:text-workbench-accent transition-colors duration-200 ease-out">
+      <div class="flex flex-col bg-workbench-surface/20 border border-workbench-border hover:border-workbench-accent/60 transition-colors duration-200 ease-out group">
+        <!-- Pillar Header Strip -->
+        <div class="px-5 py-3.5 bg-workbench-surface/40 border-b border-workbench-border/60 flex items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-base sm:text-lg text-workbench-text group-hover:text-workbench-accent transition-colors duration-200 ease-out">
             {pillar.title}
           </h3>
-          <span class="font-mono text-[10px] uppercase text-workbench-accent tracking-widest px-2 py-0.5 bg-workbench-surface border border-workbench-border">
+          <span class="font-mono text-[10px] uppercase text-workbench-accent tracking-widest">
             // {pillar.id}
           </span>
         </div>
 
-        <!-- Compact Technology List -->
-        <ul class="flex flex-col gap-2">
+        <!-- Clean Hairline-Divided Technology List -->
+        <ul class="divide-y divide-workbench-border/40 px-2 py-1.5 flex-1">
           {pillar.technologies.map((tech) => (
-            <li class="group/tech flex items-center gap-2.5 px-2.5 py-2 bg-workbench-surface/40 hover:bg-workbench-surface/80 border border-workbench-border/50 hover:border-workbench-accent/50 transition-colors duration-200 ease-out">
-              <div class="w-6 h-6 flex items-center justify-center bg-workbench-surface border border-workbench-border/80 p-1 shrink-0">
-                <TechIcon name={tech.name} class="w-3.5 h-3.5" />
-              </div>
-              <span class="font-display font-medium text-xs sm:text-sm text-workbench-text group-hover/tech:text-workbench-accent transition-colors duration-200 ease-out truncate">
+            <li class="group/tech flex items-center gap-3 px-3 py-2.5 hover:bg-workbench-surface/50 transition-colors duration-200 ease-out">
+              <TechIcon name={tech.name} class="size-4 shrink-0" />
+              <span class="font-display font-medium text-sm text-workbench-text/90 group-hover/tech:text-workbench-accent transition-colors duration-200 ease-out truncate">
                 {tech.name}
               </span>
             </li>

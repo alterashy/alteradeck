@@ -1,29 +1,75 @@
 ---
 // src/components/layout/ContactSection.astro
+import Button from '../ui/Button.astro';
+
+const email = 'maulayasyifa.mail@gmail.com';
 ---
-<section id="contact" class="w-full max-w-7xl mx-auto px-6 py-24 border-l border-r border-workbench-border">
-  <div class="flex flex-col items-center text-center max-w-3xl mx-auto py-16">
-    <div class="flex items-center gap-4 mb-8">
+<section id="contact" class="w-full max-w-7xl mx-auto px-6 py-24 border-x border-workbench-border">
+  <div class="flex flex-col items-center text-center max-w-3xl mx-auto py-6">
+    <div class="flex items-center gap-4 mb-6">
       <div class="h-px w-8 bg-workbench-accent"></div>
       <span class="font-mono text-xs tracking-widest text-workbench-accent uppercase">
         // 05. Next Steps
       </span>
       <div class="h-px w-8 bg-workbench-accent"></div>
     </div>
-    
-    <h2 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-workbench-text leading-tight mb-6">
+
+    <h2 class="text-4xl/tight md:text-5xl/tight lg:text-6xl/tight font-display font-bold text-workbench-text mb-6">
       Let's build something together.
     </h2>
-    
-    <p class="text-lg text-workbench-muted font-body leading-relaxed mb-10">
+
+    <p class="text-base/relaxed sm:text-lg/relaxed text-workbench-muted font-body mb-10 max-w-xl">
       Whether you have an open role, a project in mind, or need someone who can build it and get it done, feel free to reach out.
     </p>
-    
-    <a 
-      href="mailto:maulayasyifa.mail@gmail.com"
-      class="px-8 py-4 bg-transparent text-workbench-text font-display font-bold text-lg tracking-wide uppercase border border-workbench-accent hover:bg-workbench-accent hover:text-white transition-colors duration-200 ease-out cursor-pointer"
-    >
-      Get In Touch
-    </a>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+      <Button href={`mailto:${email}`} variant="primary" class="w-full sm:w-auto">
+        Get In Touch
+      </Button>
+
+      <button
+        id="copy-email-btn"
+        type="button"
+        data-email={email}
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 sm:px-8 sm:py-4 text-base sm:text-lg font-display font-bold tracking-wide uppercase bg-transparent text-workbench-text border border-workbench-border hover:border-workbench-accent hover:bg-workbench-surface transition-colors duration-200 ease-out cursor-pointer"
+      >
+        <svg class="size-4 shrink-0 text-workbench-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <rect width="14" height="14" x="8" y="8"></rect>
+          <path d="M4 16V4h12"></path>
+        </svg>
+        <span id="copy-email-label">Copy Email</span>
+      </button>
+    </div>
+
+    <p class="mt-5 font-mono text-xs text-workbench-muted tracking-wider">
+      {email}
+    </p>
   </div>
 </section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyLabel = document.getElementById('copy-email-label');
+
+  if (copyBtn && copyLabel) {
+    let resetTimer: number | undefined;
+
+    copyBtn.addEventListener('click', async () => {
+      const emailAddress = copyBtn.getAttribute('data-email');
+      if (!emailAddress) return;
+
+      try {
+        await navigator.clipboard.writeText(emailAddress);
+        copyLabel.textContent = 'Copied!';
+        copyBtn.classList.add('border-workbench-accent', 'text-workbench-accent');
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          copyLabel.textContent = 'Copy Email';
+          copyBtn.classList.remove('border-workbench-accent', 'text-workbench-accent');
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${emailAddress}`;
+      }
+    });
+  }
+</script>
