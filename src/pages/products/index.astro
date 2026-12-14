@@ -13,7 +13,7 @@ const publishedProducts = projects.filter((project) => project.isProduct);
   description="Published web applications and developer tools built by Syifa Maulaya for real-world use."
 >
   <main
-    class="w-full max-w-7xl mx-auto px-6 pt-16 pb-32 min-h-[80vh] border-l border-r border-workbench-border"
+    class="w-full max-w-7xl mx-auto px-6 pt-16 pb-32 min-h-[80vh] border-x border-workbench-border"
   >
     <div
       class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-workbench-border/60"
@@ -53,12 +53,12 @@ const publishedProducts = projects.filter((project) => project.isProduct);
 
         return (
           <article class="group flex flex-col justify-between p-7 bg-workbench-surface/20 border border-workbench-border hover:border-workbench-accent/70 hover:bg-workbench-surface/40 transition-colors duration-200 ease-out relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-12 h-12 bg-linear-to-bl from-workbench-accent/20 to-transparent translate-x-full -translate-y-full group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-200 ease-out pointer-events-none"></div>
+            <div class="absolute top-0 right-0 size-12 bg-linear-to-bl from-workbench-accent/20 to-transparent translate-x-full -translate-y-full group-hover:translate-0 transition-transform duration-200 ease-out pointer-events-none"></div>
 
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="inline-flex items-center gap-2 font-mono text-[11px] text-workbench-accent tracking-wider uppercase font-semibold">
-                  <span class="w-2 h-2 bg-workbench-accent" aria-hidden="true"></span>
+                  <span class="size-2 bg-workbench-accent" aria-hidden="true"></span>
                   <span>Live</span>
                 </span>
                 <span class="font-mono text-[10px] uppercase px-2 py-0.5 bg-workbench-surface border border-workbench-border text-workbench-muted">
@@ -72,7 +72,7 @@ const publishedProducts = projects.filter((project) => project.isProduct);
               <p class="font-mono text-xs text-workbench-muted/80 mb-4">
                 {product.tagline}
               </p>
-              <p class="font-body text-sm text-workbench-muted leading-relaxed mb-6">
+              <p class="font-body text-sm/relaxed text-workbench-muted mb-6">
                 {product.description}
               </p>
             </div>
@@ -81,7 +81,7 @@ const publishedProducts = projects.filter((project) => project.isProduct);
               <div class="flex flex-wrap gap-2">
                 {product.stack.map((tech) => (
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-workbench-surface/90 border border-workbench-border font-mono text-[11px] text-workbench-text">
-                    <TechIcon name={tech} class="w-3.5 h-3.5" />
+                    <TechIcon name={tech} class="size-3.5" />
                     <span>{tech}</span>
                   </span>
                 ))}

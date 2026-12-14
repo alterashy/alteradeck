@@ -35,7 +35,7 @@ const ogImage = firstSnapshot?.src;
   description={`${project.tagline}. ${project.description}`}
   image={ogImage}
 >
-  <main class="w-full max-w-7xl mx-auto px-6 border-l border-r border-workbench-border">
+  <main class="w-full max-w-7xl mx-auto px-6 border-x border-workbench-border">
     <!-- Breadcrumb & Top Bar -->
     <div class="pt-10 pb-6 border-b border-workbench-border/60 flex flex-wrap items-center justify-between gap-4">
       <a
@@ -65,7 +65,7 @@ const ogImage = firstSnapshot?.src;
           <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl text-workbench-text tracking-tight mb-5">
             {project.name}
           </h1>
-          <p class="font-body text-base sm:text-lg text-workbench-muted leading-relaxed">
+          <p class="font-body text-base/relaxed sm:text-lg/relaxed text-workbench-muted">
             {project.description}
           </p>
         </div>
@@ -167,9 +167,9 @@ const ogImage = firstSnapshot?.src;
           <!-- Window Chrome Bar -->
           <div class="flex items-center justify-between px-4 py-2.5 border-b border-workbench-border bg-workbench-surface/60">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-workbench-border"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-workbench-border"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-workbench-border"></span>
+              <span class="size-2.5 rounded-full bg-workbench-border"></span>
+              <span class="size-2.5 rounded-full bg-workbench-border"></span>
+              <span class="size-2.5 rounded-full bg-workbench-border"></span>
               <span
                 id="snapshot-active-label"
                 class="ml-2 font-mono text-[11px] text-workbench-muted"
@@ -200,7 +200,7 @@ const ogImage = firstSnapshot?.src;
                   type="button"
                   data-zoom-trigger={index}
                   class:list={[
-                    "group relative block overflow-hidden border border-workbench-border/80 bg-workbench-bg cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-workbench-accent",
+                    "group relative block overflow-hidden border border-workbench-border/80 bg-workbench-bg cursor-zoom-in focus-visible:outline-2 focus-visible:outline-workbench-accent",
                     snap.device === "mobile" ? "max-w-85 w-full" : "w-full",
                   ]}
                   aria-label={`Open full-size preview of ${snap.label}`}
@@ -233,7 +233,7 @@ const ogImage = firstSnapshot?.src;
               Project Overview
             </h2>
           </div>
-          <div class="space-y-4 font-body text-sm sm:text-base text-workbench-muted leading-relaxed">
+          <div class="space-y-4 font-body text-sm/relaxed sm:text-base/relaxed text-workbench-muted">
             {showcase.overview.map((paragraph) => (
               <p>{paragraph}</p>
             ))}
@@ -259,7 +259,7 @@ const ogImage = firstSnapshot?.src;
                   <h3 class="font-display font-bold text-lg text-workbench-text mb-2">
                     {item.title}
                   </h3>
-                  <p class="font-body text-sm text-workbench-muted leading-relaxed">
+                  <p class="font-body text-sm/relaxed text-workbench-muted">
                     {item.summary}
                   </p>
                 </div>
@@ -285,7 +285,7 @@ const ogImage = firstSnapshot?.src;
             <h3 class="font-display font-bold text-lg text-workbench-text mb-2">
               {cap.title}
             </h3>
-            <p class="font-body text-sm text-workbench-muted leading-relaxed">
+            <p class="font-body text-sm/relaxed text-workbench-muted">
               {cap.description}
             </p>
           </div>
@@ -312,7 +312,7 @@ const ogImage = firstSnapshot?.src;
               {group.items.map((item) => (
                 <li class="flex items-center justify-between gap-4 py-1.5">
                   <span class="inline-flex items-center gap-2.5 font-mono text-xs sm:text-sm text-workbench-text font-medium">
-                    <TechIcon name={item.name} class="w-4 h-4" />
+                    <TechIcon name={item.name} class="size-4" />
                     <span>{item.name}</span>
                   </span>
                   <span class="font-body text-xs sm:text-sm text-workbench-muted text-right">
