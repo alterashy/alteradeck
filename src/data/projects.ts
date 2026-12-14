@@ -80,9 +80,9 @@ export const projects: Project[] = [
       'A social microblogging web app with For You and Following feeds, chained thread posts, nested replies, persona switching, and database storage powered by Hono and Turso.',
     highlight: 'Hono + Turso',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Hono', 'Turso', 'Zustand'],
-    link: 'https://circly-alpha.vercel.app/',
+    link: 'https://circly-ashen.vercel.app/',
     showcase: {
-      liveUrl: 'https://circly-alpha.vercel.app/',
+      liveUrl: 'https://circly-ashen.vercel.app/',
       repoUrl: 'https://github.com/alterashy',
       overview: [
         'Circly is a full stack social web app inspired by Threads. It was built to show clean database design for social feeds, responsive UI, and a fast API backend.',
