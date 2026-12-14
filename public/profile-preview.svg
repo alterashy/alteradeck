@@ -1,79 +1,187 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" fill="none" role="img" aria-label="altera.deck — Digital Workbench personal page preview for Syifa Maulaya">
   <defs>
+    <clipPath id="card-clip">
+      <rect width="840" height="420" rx="8" />
+    </clipPath>
+
     <!-- Structural 40x40 Grid -->
     <pattern id="structural-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E2D47" stroke-width="1"
-        stroke-opacity="0.32" />
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="1" stroke-opacity="0.22" />
     </pattern>
   </defs>
 
-  <!-- Workbench Canvas -->
-  <rect width="840" height="420" rx="10" fill="#0A101D" />
-  <rect width="840" height="420" rx="10" fill="url(#structural-grid)" />
+  <style>
+    .deck-bg {
+      animation: deckBgCycle 16s ease-in-out infinite;
+    }
+    .deck-surface {
+      animation: deckSurfaceCycle 16s ease-in-out infinite;
+    }
+    .deck-border {
+      animation: deckBorderCycle 16s ease-in-out infinite;
+    }
+    .deck-accent {
+      animation: deckAccentCycle 16s ease-in-out infinite;
+    }
+    .deck-surface-border {
+      animation:
+        deckSurfaceCycle 16s ease-in-out infinite,
+        deckBorderCycle 16s ease-in-out infinite;
+    }
 
-  <!-- Header Brand Wordmark -->
-  <circle cx="56" cy="57" r="4" fill="#06B6D4" />
-  <text x="70" y="63" fill="#F8FAFC" font-family="Outfit, ui-sans-serif, system-ui, sans-serif"
-    font-size="16" font-weight="700" letter-spacing="-0.3"> altera<tspan fill="#06B6D4">.deck</tspan>
-  </text>
+    .dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0.35;
+    }
+    .dot-cyan {
+      opacity: 1;
+      transform: scale(1.25);
+      animation: dotCyanCycle 16s ease-in-out infinite;
+    }
+    .dot-amber {
+      animation: dotAmberCycle 16s ease-in-out infinite;
+    }
+    .dot-emerald {
+      animation: dotEmeraldCycle 16s ease-in-out infinite;
+    }
+    .dot-orange {
+      animation: dotOrangeCycle 16s ease-in-out infinite;
+    }
 
-  <!-- Chromatic Deck Spectrum Tuner Dots -->
-  <rect x="740" y="48" width="48" height="18" fill="#121B2D" stroke="#1E2D47" />
-  <rect x="746" y="54" width="6" height="6" fill="#06B6D4" />
-  <rect x="756" y="54" width="6" height="6" fill="#F59E0B" opacity="0.55" />
-  <rect x="766" y="54" width="6" height="6" fill="#10B981" opacity="0.55" />
-  <rect x="776" y="54" width="6" height="6" fill="#F0562E" opacity="0.55" />
+    @keyframes deckBgCycle {
+      0%, 21%, 100% { fill: #0A101D; }
+      25%, 46%      { fill: #0F1117; }
+      50%, 71%      { fill: #0A0F14; }
+      75%, 96%      { fill: #0F0E17; }
+    }
 
-  <!-- Hero Section: Structural Metadata Eyebrow -->
-  <line x1="52" y1="112" x2="92" y2="112" stroke="#1E2D47" />
-  <text x="104" y="116" fill="#94A3B8"
-    font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11"
-    letter-spacing="1.6">
-    // ALTERA.DECK // DIGITAL WORKBENCH
-  </text>
+    @keyframes deckSurfaceCycle {
+      0%, 21%, 100% { fill: #121B2D; }
+      25%, 46%      { fill: #171A24; }
+      50%, 71%      { fill: #121A21; }
+      75%, 96%      { fill: #191724; }
+    }
 
-  <!-- Main Thesis Headline -->
-  <text x="52" y="172" fill="#F8FAFC" font-family="Outfit, ui-sans-serif, system-ui, sans-serif"
-    font-size="44" font-weight="800" letter-spacing="-0.8">
-    Architecting systems.
-  </text>
-  <text x="52" y="222" fill="#06B6D4" font-family="Outfit, ui-sans-serif, system-ui, sans-serif"
-    font-size="44" font-weight="800" letter-spacing="-0.8">
-    Crafting experiences.
-  </text>
+    @keyframes deckBorderCycle {
+      0%, 21%, 100% { stroke: #1E2D47; }
+      25%, 46%      { stroke: #272B38; }
+      50%, 71%      { stroke: #1E2A36; }
+      75%, 96%      { stroke: #2B263B; }
+    }
 
-  <!-- Body Content (exact copy from HeroSection.astro) -->
-  <text x="52" y="262" fill="#94A3B8" font-family="Inter, ui-sans-serif, system-ui, sans-serif"
-    font-size="14">
-    This is where ideas get built, tested, and shipped. I am Syifa Maulaya, a full stack engineer
-  </text>
-  <text x="52" y="283" fill="#94A3B8" font-family="Inter, ui-sans-serif, system-ui, sans-serif"
-    font-size="14">
-    taking complex logic and turning it into fast, reliable software that works in the real world.
-  </text>
+    @keyframes deckAccentCycle {
+      0%, 21%, 100% { fill: #06B6D4; }
+      25%, 46%      { fill: #F59E0B; }
+      50%, 71%      { fill: #10B981; }
+      75%, 96%      { fill: #F0562E; }
+    }
 
-  <!-- Primary CTA (Sharp 0px Workbench Button) -->
-  <rect x="52" y="314" width="212" height="40" fill="#06B6D4" />
-  <text x="158" y="338" text-anchor="middle" fill="#0A101D"
-    font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11"
-    font-weight="700" letter-spacing="1.2">
-    OPEN PERSONAL PAGE →
-  </text>
+    @keyframes dotCyanCycle {
+      0%, 21%, 100% { opacity: 1; transform: scale(1.25); }
+      25%, 96%      { opacity: 0.35; transform: scale(1); }
+    }
 
-  <rect x="280" y="314" width="196" height="40" fill="#121B2D" stroke="#1E2D47" />
-  <text x="378" y="338" text-anchor="middle" fill="#94A3B8"
-    font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11"
-    letter-spacing="0.5">
-    www.alteradeck.my.id
-  </text>
+    @keyframes dotAmberCycle {
+      0%, 21%, 50%, 100% { opacity: 0.35; transform: scale(1); }
+      25%, 46%           { opacity: 1; transform: scale(1.25); }
+    }
 
-  <!-- Decorative Technical Element (SYS.RDY) -->
-  <g opacity="0.55">
-    <rect x="714" y="346" width="7" height="7" fill="#06B6D4" />
-    <text x="728" y="353" fill="#94A3B8"
-      font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10"
-      letter-spacing="1.5">
-      SYS.RDY
-    </text>
+    @keyframes dotEmeraldCycle {
+      0%, 46%, 75%, 100% { opacity: 0.35; transform: scale(1); }
+      50%, 71%           { opacity: 1; transform: scale(1.25); }
+    }
+
+    @keyframes dotOrangeCycle {
+      0%, 71%, 100% { opacity: 0.35; transform: scale(1); }
+      75%, 96%      { opacity: 1; transform: scale(1.25); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .deck-bg,
+      .deck-surface,
+      .deck-border,
+      .deck-accent,
+      .deck-surface-border,
+      .dot {
+        animation: none;
+      }
+      .dot-cyan {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <!-- Workbench Canvas & Structural Grid -->
+    <rect width="840" height="420" fill="#0A101D" class="deck-bg" />
+    <rect width="840" height="420" fill="url(#structural-grid)" />
+
+    <!-- Header: C4 Stacked Cantilever Mark + Wordmark (40px outer padding) -->
+    <g transform="translate(37.5, 41) scale(0.625)">
+      <rect x="10" y="4" width="18" height="6" fill="#F8FAFC" />
+      <rect x="4" y="13" width="20" height="6" fill="#F8FAFC" />
+      <rect x="4" y="22" width="14" height="6" fill="#F8FAFC" />
+      <rect x="21" y="22" width="7" height="6" fill="#06B6D4" class="deck-accent" />
+    </g>
+    <text x="66" y="56.5" fill="#F8FAFC"
+      font-family="Outfit, 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif"
+      font-size="16" font-weight="700" letter-spacing="-0.3">altera<tspan fill="#06B6D4" class="deck-accent">.deck</tspan></text>
+
+    <!-- Header: Chromatic Deck Spectrum Tuner -->
+    <rect x="714" y="40" width="86" height="22" fill="#121B2D" fill-opacity="0.45" stroke="#1E2D47" class="deck-surface-border" />
+    <circle cx="727" cy="51" r="3.2" fill="#06B6D4" class="dot dot-cyan" />
+    <circle cx="742" cy="51" r="3.2" fill="#F59E0B" class="dot dot-amber" />
+    <circle cx="757" cy="51" r="3.2" fill="#10B981" class="dot dot-emerald" />
+    <circle cx="772" cy="51" r="3.2" fill="#F0562E" class="dot dot-orange" />
+    <rect x="785" y="47" width="2.2" height="8" fill="#94A3B8" opacity="0.7" />
+    <rect x="789.5" y="47" width="2.2" height="8" fill="#94A3B8" opacity="0.7" />
+
+    <!-- Hero Section: Structural Metadata Eyebrow -->
+    <line x1="40" y1="108" x2="80" y2="108" stroke="#1E2D47" class="deck-border" />
+    <text x="92" y="112" fill="#94A3B8"
+      font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="10.5" letter-spacing="1.6">// ALTERA.DECK // DIGITAL WORKBENCH</text>
+
+    <!-- Main Thesis Headline -->
+    <text x="40" y="160" fill="#F8FAFC"
+      font-family="Outfit, 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif"
+      font-size="42" font-weight="800" letter-spacing="-0.8">Architecting systems.</text>
+    <text x="40" y="208" fill="#06B6D4" class="deck-accent"
+      font-family="Outfit, 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif"
+      font-size="42" font-weight="800" letter-spacing="-0.8">Crafting experiences.</text>
+
+    <!-- Body Copy -->
+    <text x="40" y="246" fill="#94A3B8"
+      font-family="Inter, 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif"
+      font-size="13.5">This is where ideas get built, tested, and shipped. I am Syifa Maulaya, a full stack engineer</text>
+    <text x="40" y="267" fill="#94A3B8"
+      font-family="Inter, 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif"
+      font-size="13.5">taking complex logic and turning it into fast, reliable software that works in the real world.</text>
+
+    <!-- Primary CTAs (Sharp 0px Workbench Buttons) -->
+    <rect x="40" y="296" width="212" height="38" fill="#06B6D4" class="deck-accent" />
+    <text x="146" y="319" text-anchor="middle" fill="#0A101D"
+      font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="11" font-weight="700" letter-spacing="1.1">OPEN PERSONAL PAGE →</text>
+
+    <rect x="266" y="296" width="196" height="38" fill="#121B2D" stroke="#1E2D47" class="deck-surface-border" />
+    <text x="364" y="319" text-anchor="middle" fill="#94A3B8"
+      font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="11" letter-spacing="0.4">www.alteradeck.my.id</text>
+
+    <!-- Bottom Workbench Status Strip -->
+    <text x="40" y="380"
+      font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="10" letter-spacing="1.3"><tspan fill="#94A3B8">BASE: </tspan><tspan fill="#F8FAFC">CIREBON, ID</tspan><tspan fill="#475569">   /   </tspan><tspan fill="#94A3B8">FOCUS: </tspan><tspan fill="#F8FAFC">FULL STACK &amp; AI SYSTEMS</tspan></text>
+
+    <rect x="734" y="373" width="7" height="7" fill="#06B6D4" class="deck-accent" />
+    <text x="800" y="380" text-anchor="end" fill="#F8FAFC"
+      font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      font-size="10" letter-spacing="1.5">SYS.RDY</text>
   </g>
+
+  <!-- Crisp 1px Outer Card Border -->
+  <rect x="0.5" y="0.5" width="839" height="419" rx="7.5" fill="none" stroke="#1E2D47" stroke-width="1" class="deck-border" />
 </svg>
