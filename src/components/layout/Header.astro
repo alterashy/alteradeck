@@ -1,6 +1,7 @@
 ---
 // src/components/layout/Header.astro
 import DeckSpectrumTuner from './DeckSpectrumTuner.astro';
+import AlteraLogo from '../ui/AlteraLogo.astro';
 import { withBase } from '../../utils/url';
 
 const pathname = Astro.url.pathname;
@@ -21,8 +22,8 @@ const navLinks = [
 
     <!-- Logo / Identity -->
     <a href={withBase('/')} class="flex items-center gap-2.5 group">
-      <img src={withBase('/altera-logo.svg')} alt="Altera Deck" class="size-6 select-none shrink-0" width="24" height="24" />
-      <span class="font-display font-bold text-lg tracking-tight text-workbench-text lowercase">
+      <AlteraLogo class="size-6" interactive />
+      <span class="font-display font-bold text-lg leading-none tracking-tight text-workbench-text lowercase">
         altera<span class="text-workbench-accent">.deck</span>
       </span>
     </a>

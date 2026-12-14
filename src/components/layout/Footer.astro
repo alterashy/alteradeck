@@ -1,6 +1,7 @@
 ---
 // src/components/layout/Footer.astro
 import { withBase } from "../../utils/url";
+import AlteraLogo from "../ui/AlteraLogo.astro";
 import SocialLinks from "../ui/SocialLinks.astro";
 
 const currentYear = new Date().getFullYear();
@@ -9,20 +10,12 @@ const currentYear = new Date().getFullYear();
 <footer class="w-full bg-workbench-bg border-t border-workbench-border mt-auto">
   <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-start md:items-center justify-between border-x border-workbench-border gap-8">
     <div class="flex flex-col gap-2">
-      <div class="flex items-center gap-2.5">
-        <img
-          src={withBase("/altera-logo.svg")}
-          alt="Altera Deck"
-          class="size-5 select-none shrink-0"
-          width="20"
-          height="20"
-          loading="lazy"
-          decoding="async"
-        />
-        <span class="font-display font-bold text-lg text-workbench-text lowercase">
+      <a href={withBase("/")} class="inline-flex items-center gap-2.5 group w-fit">
+        <AlteraLogo class="size-5" interactive />
+        <span class="font-display font-bold text-lg leading-none text-workbench-text lowercase">
           altera<span class="text-workbench-accent">.deck</span>
         </span>
-      </div>
+      </a>
       <p class="font-mono text-xs text-workbench-muted tracking-widest uppercase">
         Engineered by Syifa Maulaya | Cirebon, Indonesia
       </p>
