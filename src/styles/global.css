@@ -80,6 +80,24 @@
   --workbench-accent: #F0562E;
 }
 
+@font-face {
+  font-family: "Outfit Fallback";
+  src: local("Arial");
+  size-adjust: 102%;
+  ascent-override: 98%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 @theme {
   --color-workbench-bg: var(--workbench-bg);
   --color-workbench-surface: var(--workbench-surface);
@@ -88,8 +106,8 @@
   --color-workbench-muted: var(--workbench-muted);
   --color-workbench-accent: var(--workbench-accent);
 
-  --font-display: "Outfit", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --font-display: "Outfit", "Outfit Fallback", sans-serif;
+  --font-body: "Inter", "Inter Fallback", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 

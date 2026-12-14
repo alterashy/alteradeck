@@ -1,8 +1,8 @@
 ---
 // src/layouts/ProductLayout.astro
-import defaultOgImage from '../assets/projects/circly/circly-desktop-dark.png';
-import '../styles/global.css';
-import { withBase } from '../utils/url';
+import defaultOgImage from "../assets/projects/circly/circly-desktop-dark.png";
+import "../styles/global.css";
+import { withBase } from "../utils/url";
 
 interface Props {
   title: string;
@@ -13,7 +13,7 @@ interface Props {
 const {
   title,
   description = "A product by Syifa Maulaya.",
-  image = defaultOgImage.src
+  image = defaultOgImage.src,
 } = Astro.props;
 
 const ogImageUrl = /^https?:\/\//.test(image)
@@ -26,13 +26,24 @@ const ogImageUrl = /^https?:\/\//.test(image)
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={withBase('/altera-logo.svg')} />
+    <link rel="icon" type="image/svg+xml" href={withBase("/altera-logo.svg")} />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;700;800&display=swap"
+      />
+    </noscript>
 
     <!-- SEO Meta Tags -->
     <title>{title}</title>
@@ -80,10 +91,16 @@ const ogImageUrl = /^https?:\/\//.test(image)
     <div class="relative z-10 flex flex-col min-h-screen">
       <!-- Minimalist Return Link for Product Pages -->
       <div class="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-50">
-        <a href={withBase('/products')} class="font-mono text-xs uppercase tracking-widest text-workbench-muted hover:text-workbench-accent transition-colors">
+        <a
+          href={withBase("/products")}
+          class="font-mono text-xs uppercase tracking-widest text-workbench-muted hover:text-workbench-accent transition-colors"
+        >
           &larr; Back to Products
         </a>
-        <a href={withBase('/')} class="font-mono text-xs lowercase tracking-widest text-workbench-muted hover:text-workbench-accent transition-colors">
+        <a
+          href={withBase("/")}
+          class="font-mono text-xs lowercase tracking-widest text-workbench-muted hover:text-workbench-accent transition-colors"
+        >
           altera<span class="text-workbench-accent">.deck</span>
         </a>
       </div>
