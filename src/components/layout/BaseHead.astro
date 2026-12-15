@@ -1,0 +1,110 @@
+---
+// src/components/layout/BaseHead.astro
+import defaultOgImage from "../../assets/projects/circly/circly-desktop-dark.png";
+import "../../styles/global.css";
+import { withBase } from "../../utils/url";
+
+export interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  ogType?: "website" | "article";
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = "A personal portfolio and product landing page.",
+  image = defaultOgImage.src,
+  noindex = false,
+  ogType = "website",
+  structuredData,
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = /^https?:\/\//.test(image)
+  ? image
+  : new URL(withBase(image), siteOrigin).toString();
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0A101D" />
+<link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+<link rel="icon" href={withBase("/favicon.ico")} sizes="32x32" />
+<link
+  rel="apple-touch-icon"
+  href={withBase("/brand/altera-avatar-c4-1024.png")}
+/>
+<meta name="generator" content={Astro.generator} />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;700;800&display=swap"
+  media="print"
+  onload="this.media='all'"
+/>
+<noscript>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;700;800&display=swap"
+  />
+</noscript>
+
+<!-- SEO Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content="Altera Deck" />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageUrl} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+{
+  structuredData && (
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+  )
+}
+
+<!-- Pre-hydration Theme Initializer (Anti-FOUC) -->
+<script is:inline>
+  (function () {
+    try {
+      const saved =
+        localStorage.getItem("altera_deck_theme") ||
+        localStorage.getItem("altera_deck_mode");
+      if (saved) {
+        const normalized =
+          saved === "acid"
+            ? "emerald"
+            : saved === "forge"
+              ? "orange"
+              : saved;
+        document.documentElement.setAttribute("data-deck", normalized);
+      } else {
+        document.documentElement.setAttribute("data-deck", "cyan");
+      }
+    } catch (e) {}
+  })();
+</script>

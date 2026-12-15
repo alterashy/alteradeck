@@ -1,89 +1,31 @@
 ---
 // src/layouts/ProductLayout.astro
-import defaultOgImage from "../assets/projects/circly/circly-desktop-dark.png";
-import "../styles/global.css";
+import BaseHead, { type Props as BaseHeadProps } from "../components/layout/BaseHead.astro";
 import { withBase } from "../utils/url";
 
-interface Props {
-  title: string;
-  description?: string;
-  image?: string;
-}
+type Props = BaseHeadProps;
 
 const {
   title,
   description = "A product by Syifa Maulaya.",
-  image = defaultOgImage.src,
+  image,
+  noindex,
+  ogType,
+  structuredData,
 } = Astro.props;
-
-const ogImageUrl = /^https?:\/\//.test(image)
-  ? image
-  : new URL(withBase(image), Astro.site ?? Astro.url).toString();
 ---
 
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
-    <link rel="icon" href={withBase("/favicon.ico")} sizes="32x32" />
-    <meta name="generator" content={Astro.generator} />
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;700;800&display=swap"
-      media="print"
-      onload="this.media='all'"
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      noindex={noindex}
+      ogType={ogType}
+      structuredData={structuredData}
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;700;800&display=swap"
-      />
-    </noscript>
-
-    <!-- SEO Meta Tags -->
-    <title>{title}</title>
-    <meta name="title" content={title} />
-    <meta name="description" content={description} />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImageUrl} />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogImageUrl} />
-
-    <!-- Pre-hydration Theme Initializer (Anti-FOUC) -->
-    <script is:inline>
-      (function () {
-        try {
-          const saved =
-            localStorage.getItem("altera_deck_theme") ||
-            localStorage.getItem("altera_deck_mode");
-          if (saved) {
-            const normalized =
-              saved === "acid"
-                ? "emerald"
-                : saved === "forge"
-                  ? "orange"
-                  : saved;
-            document.documentElement.setAttribute("data-deck", normalized);
-          } else {
-            document.documentElement.setAttribute("data-deck", "cyan");
-          }
-        } catch (e) {}
-      })();
-    </script>
   </head>
   <body class="relative min-h-screen bg-workbench-bg">
     <!-- Signature Background Element -->
