@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1584 396" width="1584" height="396">
+  <defs>
+    <!-- 32px Blueprint Drafting Grid -->
+    <pattern id="bp-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#7DD3FC" stroke-width="1" stroke-opacity="0.16" />
+    </pattern>
+  </defs>
+
+  <!-- Flat Blueprint Plate Surface (No Spotlight) -->
+  <rect width="1584" height="396" fill="#0B2242" />
+  <rect width="1584" height="396" fill="url(#bp-grid)" />
+
+  <!-- Subtle Left-Side Oversized Blueprint Watermark -->
+  <g transform="translate(56, 46) scale(9.5)" opacity="0.08">
+    <rect x="11" y="4.5" width="16" height="5" fill="#38BDF8" fill-opacity="0.18" stroke="#E0F2FE" stroke-width="1.2" />
+    <rect x="5" y="13.5" width="18" height="5" fill="#38BDF8" fill-opacity="0.18" stroke="#E0F2FE" stroke-width="1.2" />
+    <rect x="5" y="22.5" width="12" height="5" fill="#38BDF8" fill-opacity="0.18" stroke="#E0F2FE" stroke-width="1.2" />
+    <rect x="21" y="21.5" width="7" height="7" fill="#F59E0B" />
+  </g>
+
+  <!-- Inset Blueprint Spec Frame + Corner Registration Ticks -->
+  <rect x="44" y="28" width="1496" height="340" fill="none" stroke="#7DD3FC" stroke-opacity="0.3" stroke-width="1.2" />
+  <path d="M 44 52 V 28 H 68 M 1516 28 H 1540 V 52 M 44 344 V 368 H 68 M 1516 368 H 1540 V 344" fill="none" stroke="#F59E0B" stroke-width="2.5" />
+
+  <!-- Top-Right Status Tag -->
+  <g transform="translate(1504, 70)">
+    <rect x="-218" y="-11" width="9" height="9" fill="#F59E0B" />
+    <text
+      x="0"
+      y="0"
+      text-anchor="end"
+      font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace"
+      font-size="14"
+      font-weight="600"
+      letter-spacing="2"
+      fill="#93C5FD"
+    >LAB.DEV // SANDBOX</text>
+  </g>
+
+  <!-- Center Editorial Cluster -->
+  <g transform="translate(444, 134)">
+    <!-- 96x96 B2 Blueprint Plate Mark -->
+    <g transform="scale(3)">
+      <rect x="11" y="4.5" width="16" height="5" fill="#38BDF8" fill-opacity="0.18" stroke="#E0F2FE" stroke-width="2" />
+      <rect x="5" y="13.5" width="18" height="5" fill="#38BDF8" fill-opacity="0.18" stroke="#E0F2FE" stroke-width="2" />
+      <rect x="5" y="22.5" width="12" height="5" fill="#38BDF8" fill-opacity="0.18" stroke="#E0F2FE" stroke-width="2" />
+      <rect x="21" y="21.5" width="7" height="7" fill="#F59E0B" />
+    </g>
+
+    <!-- Wordmark + Tagline -->
+    <text
+      x="126"
+      y="56"
+      font-family="'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="66"
+      font-weight="700"
+      letter-spacing="-2"
+      fill="#F8FAFC"
+    >altera<tspan fill="#F59E0B">.deck</tspan></text>
+
+    <text
+      x="128"
+      y="95"
+      font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="21"
+      font-weight="400"
+      letter-spacing="0.2"
+      fill="#BAE6FD"
+    >Prototypes, experiments &amp; small builds.</text>
+  </g>
+
+  <!-- Right-Section CAD Blueprint Title Block -->
+  <g transform="translate(1176, 120)">
+    <rect width="328" height="162" fill="#081A33" fill-opacity="0.72" stroke="#7DD3FC" stroke-opacity="0.35" stroke-width="1.2" />
+    <rect width="3" height="162" fill="#F59E0B" />
+
+    <!-- Row 1 -->
+    <text x="24" y="40" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="12" letter-spacing="1.8" fill="#7DD3FC" fill-opacity="0.75">SPEC</text>
+    <text x="304" y="40" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="13" font-weight="600" fill="#E0F2FE">B2-BLUEPRINT</text>
+    <line x1="24" y1="58" x2="304" y2="58" stroke="#7DD3FC" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 3" />
+
+    <!-- Row 2 -->
+    <text x="24" y="88" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="12" letter-spacing="1.8" fill="#7DD3FC" fill-opacity="0.75">SCOPE</text>
+    <text x="304" y="88" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="13" font-weight="600" fill="#E0F2FE">TESTS &amp; LABS</text>
+    <line x1="24" y1="106" x2="304" y2="106" stroke="#7DD3FC" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 3" />
+
+    <!-- Row 3 -->
+    <text x="24" y="136" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="12" letter-spacing="1.8" fill="#7DD3FC" fill-opacity="0.75">STATUS</text>
+    <text x="304" y="136" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="13" font-weight="600" fill="#F59E0B">EXPERIMENTAL</text>
+  </g>
+
+  <!-- Bottom Metadata Strip -->
+  <line x1="444" y1="322" x2="1504" y2="322" stroke="#7DD3FC" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="6 4" />
+  <text
+    x="444"
+    y="347"
+    font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace"
+    font-size="13"
+    letter-spacing="1.8"
+    fill="#7DD3FC"
+    fill-opacity="0.78"
+  >// BLUEPRINT SPEC · REV 01</text>
+  <text
+    x="1504"
+    y="347"
+    text-anchor="end"
+    font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace"
+    font-size="13"
+    letter-spacing="1.5"
+    fill="#BAE6FD"
+  >ENGINEERED BY SYIFA</text>
+</svg>
