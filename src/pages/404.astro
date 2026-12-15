@@ -1,0 +1,58 @@
+---
+// src/pages/404.astro
+import Button from "../components/ui/Button.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/url";
+---
+
+<BaseLayout
+  title="404 | Altera Deck"
+  description="The requested route could not be found on Altera Deck."
+  noindex={true}
+>
+  <main
+    class="w-full max-w-7xl mx-auto px-6 py-24 md:py-32 min-h-[75vh] flex flex-col justify-center border-x border-workbench-border"
+  >
+    <div class="max-w-2xl">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="h-px w-10 bg-workbench-accent"></div>
+        <span
+          class="font-mono text-xs tracking-widest text-workbench-accent uppercase"
+        >
+          // ERR_404 // ROUTE_NOT_FOUND
+        </span>
+      </div>
+
+      <p
+        class="font-display font-extrabold text-7xl sm:text-8xl md:text-9xl leading-none tracking-tight text-workbench-accent mb-4"
+        aria-hidden="true"
+      >
+        404
+      </p>
+
+      <h1
+        class="font-display font-bold text-3xl sm:text-5xl text-workbench-text mb-5"
+      >
+        Page not found.
+      </h1>
+
+      <p class="font-body text-base/relaxed sm:text-lg/relaxed text-workbench-muted mb-10">
+        The route you requested does not exist or may have moved. Head back to
+        the main workbench or browse published products.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+        <Button href={withBase("/")} variant="primary" class="w-full sm:w-auto">
+          Return to Deck
+        </Button>
+        <Button
+          href={withBase("/products")}
+          variant="outline"
+          class="w-full sm:w-auto"
+        >
+          Explore Products
+        </Button>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
