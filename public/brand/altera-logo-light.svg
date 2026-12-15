@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Stacked Cantilever (Altera Deck Primary Mark - Light Surface) -->
+  <rect x="10" y="4" width="18" height="6" fill="#0A101D" />
+  <rect x="4" y="13" width="20" height="6" fill="#0A101D" />
+  <rect x="4" y="22" width="14" height="6" fill="#0A101D" />
+  <!-- Signature Accent Keystone (Deep Cyan for Light Surface Contrast) -->
+  <rect x="21" y="22" width="7" height="6" fill="#0891B2" />
+</svg>
