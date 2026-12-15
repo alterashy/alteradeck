@@ -83,7 +83,7 @@ export const projects: Project[] = [
     link: 'https://circly-ashen.vercel.app/',
     showcase: {
       liveUrl: 'https://circly-ashen.vercel.app/',
-      repoUrl: 'https://github.com/alterashy',
+      repoUrl: 'https://github.com/alterashy/circly',
       overview: [
         'Circly is a full stack social web app inspired by Threads. It was built to show clean database design for social feeds, responsive UI, and a fast API backend.',
         'Visitors and interviewers can switch between demo accounts from the sidebar to test following users, mutual connections, chained threads, bookmarks, and likes without creating an account.'
@@ -220,7 +220,7 @@ export const projects: Project[] = [
     isProduct: true,
     showcase: {
       liveUrl: 'https://mdforge-ashen.vercel.app/',
-      repoUrl: 'https://github.com/alterashy/markdown-to-pdf',
+      repoUrl: 'https://github.com/alterashy/mdforge',
       overview: [
         'MDForge is a local Markdown editor built for developers, students, and writers who want clean PDF and HTML documents without uploading files to external servers.',
         'Everything runs inside the browser, including Markdown parsing, code highlighting, LaTeX math, Mermaid diagrams, autosave, and file exports.'
