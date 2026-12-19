@@ -70,145 +70,99 @@ export interface Project {
   showcase?: ProjectShowcase;
 }
 
-export const projects: Project[] = [
+// Reorder entries below to change display priority — PRJ_01, PRJ_02, ... are assigned automatically.
+const projectEntries: Omit<Project, 'id'>[] = [
   {
-    id: 'PRJ_01',
-    slug: 'circly',
-    name: 'Circly',
-    tagline: 'Threads Style Social Platform',
+    slug: 'cartea',
+    name: 'Cartea',
+    tagline: 'Fine Digital Wedding Stationery',
     description:
-      'A social microblogging web app with For You and Following feeds, chained thread posts, nested replies, persona switching, and database storage powered by Hono and Turso.',
-    highlight: 'Hono + Turso',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Hono', 'Turso', 'Zustand'],
-    link: 'https://circly-ashen.vercel.app/',
+      'A curated digital wedding invitation platform with personalized guest links, live multi-theme previews, RSVP and wishes book, digital envelopes with QRIS, background music, and calendar reminders.',
+    highlight: 'Multi-Theme Stationery',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    link: 'https://cartea-ashen.vercel.app/',
+    isProduct: true,
     showcase: {
-      liveUrl: 'https://circly-ashen.vercel.app/',
-      repoUrl: 'https://github.com/alterashy/circly',
+      liveUrl: 'https://cartea-ashen.vercel.app/',
       overview: [
-        'Circly is a full stack social web app inspired by Threads. It was built to show clean database design for social feeds, responsive UI, and a fast API backend.',
-        'Visitors and interviewers can switch between demo accounts from the sidebar to test following users, mutual connections, chained threads, bookmarks, and likes without creating an account.'
+        'Cartea is a digital wedding invitation platform designed with a fine stationery aesthetic, offering couples a clean, warm alternative to cluttered invitation templates.',
+        'Visitors can explore curated themes in the catalog, try interactive desktop and mobile previews, test personalized guest names, and place orders directly via WhatsApp across Basic, Utama, and Custom packages.'
       ],
       specs: [
-        { label: 'Role / Scope', value: 'Full Stack Architecture & UI' },
-        { label: 'Frontend', value: 'React 19 + Vite + Zustand' },
-        { label: 'Backend API', value: 'Hono (Node & Vercel Serverless)' },
-        { label: 'Database', value: 'Turso (libSQL / SQLite)' }
+        { label: 'Role / Scope', value: 'Product Design & Full Frontend' },
+        { label: 'Framework', value: 'Next.js (App Router) + React' },
+        { label: 'Styling & Type', value: 'Tailwind CSS + Google Fonts' },
+        { label: 'Deployment', value: 'Vercel (id_ID Locale)' }
       ],
-      snapshots: [
-        {
-          id: 'desktop-dark',
-          label: 'Desktop Dark',
-          src: circlyDesktopDark,
-          alt: 'Circly desktop home feed in dark theme',
-          caption: 'Main For You and Following feed with sidebar navigation, post actions, and discovery panel in dark mode.',
-          device: 'desktop'
-        },
-        {
-          id: 'desktop-light',
-          label: 'Desktop Light',
-          src: circlyDesktopLight,
-          alt: 'Circly desktop home feed in light theme',
-          caption: 'Clean light mode theme with matching layout and readable typography across every screen.',
-          device: 'desktop'
-        },
-        {
-          id: 'thread-detail',
-          label: 'Thread Detail',
-          src: circlyThreadDetail,
-          alt: 'Circly nested thread detail and chained loops view',
-          caption: 'Multi part thread posts and nested reply conversations connected in a single thread view.',
-          device: 'desktop'
-        },
-        {
-          id: 'profile',
-          label: 'Profile & Graph',
-          src: circlyProfile,
-          alt: 'Circly user profile and social graph view',
-          caption: 'User profile page showing bio details, followers, following, mutual connections, and posts.',
-          device: 'desktop'
-        },
-        {
-          id: 'mobile-feed',
-          label: 'Mobile Feed',
-          src: circlyMobileFeed,
-          alt: 'Circly responsive mobile feed layout',
-          caption: 'Mobile layout with bottom navigation and compact post cards designed for smaller screens.',
-          device: 'mobile'
-        }
-      ],
+      snapshots: [],
       engineeringHighlights: [
         {
-          title: 'Fast Single Request Loading',
-          tag: 'API Performance',
+          title: 'Multi-Theme Showcase & Catalog',
+          tag: 'Product UX',
           summary:
-            'The bootstrap endpoint groups 7 database read queries into one Turso batch call, loading users, follows, posts, likes, reposts, bookmarks, and activity in a single request.'
+            'Curated invitation themes organized by style category—such as Sage Botanical (Modern Botanical) and Javanese Royal Gold (Traditional Heritage)—with live interactive demo routes for each theme.'
         },
         {
-          title: 'Simple Relational Post Model',
-          tag: 'Data Modeling',
+          title: 'Mobile-First & Desktop Split Previews',
+          tag: 'Responsive Design',
           summary:
-            'One indexed posts table stores regular posts, ordered multi part threads, and nested replies, linked cleanly across 7 tables with automatic cascade deletes.'
+            'An interactive preview section lets couples switch between themes and inspect both the mobile envelope flow and the split-screen desktop invitation layout before ordering.'
         },
         {
-          title: 'Safe Server Side API',
-          tag: 'Security & Deploy',
+          title: 'Personalized Guest Links & Reminders',
+          tag: 'Invitation Engine',
           summary:
-            'All database calls run through a Hono backend so Turso credentials never reach the browser. The same API code runs both locally on Node and on Vercel serverless functions.'
+            'Supports unlimited personalized guest name greetings, live countdown timers, Google Calendar and .ics downloads, and one-tap Google Maps directions per event session.'
         },
         {
-          title: 'Instant Demo Account Switching',
-          tag: 'Reviewer UX',
+          title: 'Streamlined WhatsApp Order Flow',
+          tag: 'Conversion',
           summary:
-            'Seeded demo accounts let reviewers switch users in one click to test follows, mutual lists, reposts, and activity alerts with zero login friction.'
+            'Every theme card and pricing tier (Basic, Utama, and Custom) generates pre-filled WhatsApp messages so couples can request themes or custom designs without filling out long forms.'
         }
       ],
       capabilities: [
         {
-          title: 'Home Feed & Chained Loops',
+          title: 'Personalized Guest Greetings & Music',
           description:
-            'Browse For You and Following feeds, write single posts or multi part threads, and reply inside nested conversations.'
+            'Generate unlimited unique links displaying each guest’s name automatically, paired with custom background music that plays softly when the invitation is opened.'
         },
         {
-          title: 'Social Graph & Engagement',
+          title: 'Schedule, Countdown & Maps',
           description:
-            'Like posts and replies, repost updates, save bookmarks, follow or unfollow users, and view Followers, Following, and Mutuals.'
+            'Display Akad and Resepsi schedules with live countdowns, Google Calendar and .ics save buttons, and direct Google Maps links for each venue.'
         },
         {
-          title: 'Explore & Activity Stream',
+          title: 'Digital Envelope & QRIS',
           description:
-            'Search posts, hashtags, and people, check trending topics, and view live notifications for likes, replies, reposts, and follows.'
+            'Share bank account details, QRIS codes, and gift shipping addresses with one-tap copy controls for guests.'
         },
         {
-          title: 'Persona Switcher & Themes',
+          title: 'Interactive RSVP & Wishes Book',
           description:
-            'Switch between demo accounts from the sidebar and toggle between Dark and Light themes at any time.'
+            'Let guests confirm attendance and leave blessings in an organized wishes book inside the invitation.'
         }
       ],
       stackGroups: [
         {
-          category: 'Frontend',
+          category: 'Frontend & Design',
           items: [
-            { name: 'React', role: 'UI components (React 19)' },
-            { name: 'TypeScript', role: 'Static typing across the app' },
-            { name: 'Vite', role: 'Fast dev server & build tool' },
-            { name: 'Tailwind CSS', role: 'Utility styling (v4)' },
-            { name: 'Zustand', role: 'Simple client state management' },
-            { name: 'Framer Motion', role: 'Smooth UI animations' }
+            { name: 'Next.js', role: 'App Router & static/SSR pages' },
+            { name: 'React', role: 'Interactive theme previews & UI' },
+            { name: 'TypeScript', role: 'Type-safe application logic' },
+            { name: 'Tailwind CSS', role: 'Fine stationery responsive layout' }
           ]
         },
         {
-          category: 'Backend & Persistence',
+          category: 'Hosting & Delivery',
           items: [
-            { name: 'Hono', role: 'Lightweight REST API' },
-            { name: 'Turso', role: 'Managed libSQL database' },
-            { name: 'Vercel', role: 'Hosting & serverless API' }
+            { name: 'Vercel', role: 'Production hosting & deployment' }
           ]
         }
       ]
     }
   },
   {
-    id: 'PRJ_02',
     slug: 'mdforge',
     name: 'MDForge',
     tagline: 'Local Markdown Publishing Workbench',
@@ -351,5 +305,145 @@ export const projects: Project[] = [
         }
       ]
     }
+  },
+  {
+    slug: 'circly',
+    name: 'Circly',
+    tagline: 'Threads Style Social Platform',
+    description:
+      'A social microblogging web app with For You and Following feeds, chained thread posts, nested replies, persona switching, and database storage powered by Hono and Turso.',
+    highlight: 'Hono + Turso',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Hono', 'Turso', 'Zustand'],
+    link: 'https://circly-ashen.vercel.app/',
+    showcase: {
+      liveUrl: 'https://circly-ashen.vercel.app/',
+      repoUrl: 'https://github.com/alterashy/circly',
+      overview: [
+        'Circly is a full stack social web app inspired by Threads. It was built to show clean database design for social feeds, responsive UI, and a fast API backend.',
+        'Visitors and interviewers can switch between demo accounts from the sidebar to test following users, mutual connections, chained threads, bookmarks, and likes without creating an account.'
+      ],
+      specs: [
+        { label: 'Role / Scope', value: 'Full Stack Architecture & UI' },
+        { label: 'Frontend', value: 'React 19 + Vite + Zustand' },
+        { label: 'Backend API', value: 'Hono (Node & Vercel Serverless)' },
+        { label: 'Database', value: 'Turso (libSQL / SQLite)' }
+      ],
+      snapshots: [
+        {
+          id: 'desktop-dark',
+          label: 'Desktop Dark',
+          src: circlyDesktopDark,
+          alt: 'Circly desktop home feed in dark theme',
+          caption: 'Main For You and Following feed with sidebar navigation, post actions, and discovery panel in dark mode.',
+          device: 'desktop'
+        },
+        {
+          id: 'desktop-light',
+          label: 'Desktop Light',
+          src: circlyDesktopLight,
+          alt: 'Circly desktop home feed in light theme',
+          caption: 'Clean light mode theme with matching layout and readable typography across every screen.',
+          device: 'desktop'
+        },
+        {
+          id: 'thread-detail',
+          label: 'Thread Detail',
+          src: circlyThreadDetail,
+          alt: 'Circly nested thread detail and chained loops view',
+          caption: 'Multi part thread posts and nested reply conversations connected in a single thread view.',
+          device: 'desktop'
+        },
+        {
+          id: 'profile',
+          label: 'Profile & Graph',
+          src: circlyProfile,
+          alt: 'Circly user profile and social graph view',
+          caption: 'User profile page showing bio details, followers, following, mutual connections, and posts.',
+          device: 'desktop'
+        },
+        {
+          id: 'mobile-feed',
+          label: 'Mobile Feed',
+          src: circlyMobileFeed,
+          alt: 'Circly responsive mobile feed layout',
+          caption: 'Mobile layout with bottom navigation and compact post cards designed for smaller screens.',
+          device: 'mobile'
+        }
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Fast Single Request Loading',
+          tag: 'API Performance',
+          summary:
+            'The bootstrap endpoint groups 7 database read queries into one Turso batch call, loading users, follows, posts, likes, reposts, bookmarks, and activity in a single request.'
+        },
+        {
+          title: 'Simple Relational Post Model',
+          tag: 'Data Modeling',
+          summary:
+            'One indexed posts table stores regular posts, ordered multi part threads, and nested replies, linked cleanly across 7 tables with automatic cascade deletes.'
+        },
+        {
+          title: 'Safe Server Side API',
+          tag: 'Security & Deploy',
+          summary:
+            'All database calls run through a Hono backend so Turso credentials never reach the browser. The same API code runs both locally on Node and on Vercel serverless functions.'
+        },
+        {
+          title: 'Instant Demo Account Switching',
+          tag: 'Reviewer UX',
+          summary:
+            'Seeded demo accounts let reviewers switch users in one click to test follows, mutual lists, reposts, and activity alerts with zero login friction.'
+        }
+      ],
+      capabilities: [
+        {
+          title: 'Home Feed & Chained Loops',
+          description:
+            'Browse For You and Following feeds, write single posts or multi part threads, and reply inside nested conversations.'
+        },
+        {
+          title: 'Social Graph & Engagement',
+          description:
+            'Like posts and replies, repost updates, save bookmarks, follow or unfollow users, and view Followers, Following, and Mutuals.'
+        },
+        {
+          title: 'Explore & Activity Stream',
+          description:
+            'Search posts, hashtags, and people, check trending topics, and view live notifications for likes, replies, reposts, and follows.'
+        },
+        {
+          title: 'Persona Switcher & Themes',
+          description:
+            'Switch between demo accounts from the sidebar and toggle between Dark and Light themes at any time.'
+        }
+      ],
+      stackGroups: [
+        {
+          category: 'Frontend',
+          items: [
+            { name: 'React', role: 'UI components (React 19)' },
+            { name: 'TypeScript', role: 'Static typing across the app' },
+            { name: 'Vite', role: 'Fast dev server & build tool' },
+            { name: 'Tailwind CSS', role: 'Utility styling (v4)' },
+            { name: 'Zustand', role: 'Simple client state management' },
+            { name: 'Framer Motion', role: 'Smooth UI animations' }
+          ]
+        },
+        {
+          category: 'Backend & Persistence',
+          items: [
+            { name: 'Hono', role: 'Lightweight REST API' },
+            { name: 'Turso', role: 'Managed libSQL database' },
+            { name: 'Vercel', role: 'Hosting & serverless API' }
+          ]
+        }
+      ]
+    }
   }
 ];
+
+export const projects: Project[] = projectEntries.map((project, index) => ({
+  ...project,
+  id: `PRJ_${String(index + 1).padStart(2, '0')}`
+}));
