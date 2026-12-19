@@ -26,7 +26,7 @@ import { withBase } from '../../utils/url';
   </div>
 
   <!-- Projects Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
     {projects.map((project) => {
       const hasShowcase = Boolean(project.showcase);
       const cardHref = hasShowcase ? withBase(`/projects/${project.slug}`) : project.link;
@@ -36,14 +36,14 @@ import { withBase } from '../../utils/url';
           href={cardHref}
           target={hasShowcase ? undefined : '_blank'}
           rel={hasShowcase ? undefined : 'noopener noreferrer'}
-          class="group flex flex-col justify-between p-6 sm:p-7 bg-workbench-surface/20 border border-workbench-border hover:border-workbench-accent/70 hover:bg-workbench-surface/35 transition-colors duration-200 ease-out relative overflow-hidden"
+          class="group flex flex-col justify-between p-5 sm:p-6 bg-workbench-surface/20 border border-workbench-border hover:border-workbench-accent/70 hover:bg-workbench-surface/35 transition-colors duration-200 ease-out relative overflow-hidden"
         >
           <!-- Structural corner accent on hover -->
-          <div class="absolute top-0 right-0 size-12 bg-linear-to-bl from-workbench-accent/20 to-transparent translate-x-full -translate-y-full group-hover:translate-0 transition-transform duration-200 ease-out pointer-events-none"></div>
+          <div class="absolute top-0 right-0 size-10 bg-linear-to-bl from-workbench-accent/20 to-transparent translate-x-full -translate-y-full group-hover:translate-0 transition-transform duration-200 ease-out pointer-events-none"></div>
 
           <div>
             <!-- Meta Top Bar -->
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
               <span class="font-mono text-[11px] text-workbench-accent tracking-wider font-semibold">
                 // {project.id}
               </span>
@@ -52,11 +52,11 @@ import { withBase } from '../../utils/url';
               </span>
             </div>
 
-            <div class="flex items-start justify-between gap-4 mb-1">
-              <h3 class="font-display font-bold text-2xl text-workbench-text group-hover:text-workbench-accent transition-colors duration-200 ease-out">
+            <div class="flex items-start justify-between gap-3 mb-1">
+              <h3 class="font-display font-bold text-xl text-workbench-text group-hover:text-workbench-accent transition-colors duration-200 ease-out">
                 {project.name}
               </h3>
-              <span class="font-mono text-[11px] uppercase tracking-wider text-workbench-accent shrink-0 mt-1.5 inline-flex items-center gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-workbench-accent shrink-0 mt-1.5 inline-flex items-center gap-1">
                 <span>{hasShowcase ? 'Showcase' : 'Repo'}</span>
                 <span
                   class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
@@ -67,21 +67,21 @@ import { withBase } from '../../utils/url';
               </span>
             </div>
 
-            <p class="font-mono text-xs text-workbench-muted/85 mb-4">
+            <p class="font-mono text-xs text-workbench-muted/85 mb-3">
               {project.tagline}
             </p>
 
-            <p class="font-body text-sm/relaxed text-workbench-muted mb-6">
+            <p class="font-body text-sm/relaxed text-workbench-muted mb-5">
               {project.description}
             </p>
           </div>
 
           <!-- Tech Stack Badges -->
-          <div class="pt-4 border-t border-workbench-border/60 mt-auto">
-            <div class="flex flex-wrap gap-2">
+          <div class="pt-3.5 border-t border-workbench-border/60 mt-auto">
+            <div class="flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-workbench-surface/80 border border-workbench-border font-mono text-[11px] text-workbench-text">
-                  <TechIcon name={tech} class="size-3.5" />
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-workbench-surface/80 border border-workbench-border font-mono text-[10px] text-workbench-text">
+                  <TechIcon name={tech} class="size-3" />
                   <span>{tech}</span>
                 </span>
               ))}
