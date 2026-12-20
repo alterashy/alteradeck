@@ -75,9 +75,9 @@ const projectEntries: Omit<Project, 'id'>[] = [
   {
     slug: 'cartea',
     name: 'Cartea',
-    tagline: 'Fine Digital Wedding Stationery',
+    tagline: 'Digital Wedding Invitations',
     description:
-      'A curated digital wedding invitation platform with personalized guest links, live multi-theme previews, RSVP and wishes book, digital envelopes with QRIS, background music, and calendar reminders.',
+      'A multi-theme digital wedding invitation platform with live desktop and mobile previews, personalized guest links, RSVP, digital envelopes (QRIS), calendar reminders, and WhatsApp ordering.',
     highlight: 'Multi-Theme Stationery',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     link: 'https://cartea-ashen.vercel.app/',
