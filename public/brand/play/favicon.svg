@@ -5,6 +5,6 @@
   <rect x="11" y="6" width="15" height="5" rx="2.5" fill="#F8FAFC" />
   <rect x="6" y="13.5" width="16.5" height="5" rx="2.5" fill="#F8FAFC" />
   <rect x="6" y="21" width="11.5" height="5" rx="2.5" fill="#F8FAFC" />
-  <!-- Signature Play Keystone (Electric Violet) -->
-  <polygon points="20.4,20.8 25.8,23.5 20.4,26.2" fill="#8B5CF6" stroke="#8B5CF6" stroke-width="1.4" stroke-linejoin="round" />
+  <!-- Signature Play Keystone (Electric Violet · Plump Plectrum) -->
+  <path d="M 20 22.25 C 20 21.15 20.9 20.75 21.9 21.2 L 25.1 22.65 C 26.05 23.08 26.05 23.92 25.1 24.35 L 21.9 25.8 C 20.9 26.25 20 25.85 20 24.75 Z" fill="#8B5CF6" />
 </svg>
