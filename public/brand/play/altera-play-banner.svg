@@ -15,7 +15,7 @@
     <rect x="10" y="4" width="18" height="6" rx="3" fill="#F8FAFC" />
     <rect x="4" y="13" width="20" height="6" rx="3" fill="#F8FAFC" />
     <rect x="4" y="22" width="14" height="6" rx="3" fill="#F8FAFC" />
-    <polygon points="21.5,21.8 27.8,25 21.5,28.2" fill="#8B5CF6" stroke="#8B5CF6" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M 21 23.5 C 21 22.2 22.1 21.7 23.3 22.25 L 27.1 24.0 C 28.2 24.5 28.2 25.5 27.1 26.0 L 23.3 27.75 C 22.1 28.3 21 27.8 21 26.5 Z" fill="#8B5CF6" />
   </g>
 
   <!-- Softly Rounded Inset Frame -->
@@ -23,91 +23,25 @@
   <!-- Top-Left Pill Accent -->
   <rect x="64" y="26.5" width="112" height="4" rx="2" fill="#8B5CF6" />
 
-  <!-- Top-Right Status Tag -->
-  <g transform="translate(1504, 70)">
-    <polygon points="-274,-12 -265,-7 -274,-2" fill="#8B5CF6" stroke="#8B5CF6" stroke-width="1.5" stroke-linejoin="round" />
-    <text
-      x="0"
-      y="0"
-      text-anchor="end"
-      font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace"
-      font-size="14"
-      font-weight="600"
-      letter-spacing="2"
-      fill="#C4B5FD"
-    >PLAY.ON // ENTERTAINMENT</text>
-  </g>
-
-  <!-- Center Editorial Cluster -->
-  <g transform="translate(444, 134)">
-    <!-- 96x96 P2 Console Pill + Play Mark -->
+  <!-- Clean Centered-Right Editorial Lockup -->
+  <g transform="translate(568, 150)">
+    <!-- 96x96 P2 Console Pill + Plump Plectrum Play Mark -->
     <g transform="scale(3)">
       <rect x="10" y="4" width="18" height="6" rx="3" fill="#F8FAFC" />
       <rect x="4" y="13" width="20" height="6" rx="3" fill="#F8FAFC" />
       <rect x="4" y="22" width="14" height="6" rx="3" fill="#F8FAFC" />
-      <polygon points="21.5,21.8 27.8,25 21.5,28.2" fill="#8B5CF6" stroke="#8B5CF6" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M 21 23.5 C 21 22.2 22.1 21.7 23.3 22.25 L 27.1 24.0 C 28.2 24.5 28.2 25.5 27.1 26.0 L 23.3 27.75 C 22.1 28.3 21 27.8 21 26.5 Z" fill="#8B5CF6" />
     </g>
 
-    <!-- Wordmark + Tagline -->
+    <!-- Primary Wordmark -->
     <text
-      x="126"
-      y="56"
+      x="128"
+      y="71"
       font-family="'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif"
-      font-size="66"
+      font-size="68"
       font-weight="700"
       letter-spacing="-2"
       fill="#F8FAFC"
     >altera<tspan fill="#8B5CF6">.deck</tspan></text>
-
-    <text
-      x="128"
-      y="95"
-      font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"
-      font-size="21"
-      font-weight="400"
-      letter-spacing="0.2"
-      fill="#C4B5FD"
-    >Games, media &amp; after-hours.</text>
   </g>
-
-  <!-- Right-Section Rounded Channel Card -->
-  <g transform="translate(1176, 120)">
-    <rect width="328" height="162" rx="10" fill="#1A1530" fill-opacity="0.82" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1.2" />
-    <rect x="0" y="14" width="3.5" height="134" rx="1.75" fill="#8B5CF6" />
-
-    <!-- Row 1 -->
-    <text x="24" y="40" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="12" letter-spacing="1.8" fill="#A78BFA">MODE</text>
-    <text x="304" y="40" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="13" font-weight="600" fill="#F8FAFC">AFTER-HOURS</text>
-    <line x1="24" y1="58" x2="304" y2="58" stroke="#8B5CF6" stroke-opacity="0.22" stroke-width="1" />
-
-    <!-- Row 2 -->
-    <text x="24" y="88" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="12" letter-spacing="1.8" fill="#A78BFA">VIBES</text>
-    <text x="304" y="88" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="13" font-weight="600" fill="#F8FAFC">GAMES &amp; MEDIA</text>
-    <line x1="24" y1="106" x2="304" y2="106" stroke="#8B5CF6" stroke-opacity="0.22" stroke-width="1" />
-
-    <!-- Row 3 -->
-    <text x="24" y="136" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="12" letter-spacing="1.8" fill="#A78BFA">CHANNEL</text>
-    <text x="304" y="136" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace" font-size="13" font-weight="600" fill="#A78BFA">.PLAY</text>
-  </g>
-
-  <!-- Bottom Metadata Strip -->
-  <line x1="444" y1="322" x2="1504" y2="322" stroke="#8B5CF6" stroke-opacity="0.28" stroke-width="1" />
-  <text
-    x="444"
-    y="347"
-    font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace"
-    font-size="13"
-    letter-spacing="1.8"
-    fill="#A78BFA"
-    fill-opacity="0.82"
-  >// AFTER-HOURS CHANNEL</text>
-  <text
-    x="1504"
-    y="347"
-    text-anchor="end"
-    font-family="'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace"
-    font-size="13"
-    letter-spacing="1.5"
-    fill="#DDD6FE"
-  >MAULAYASYIFA.PLAY</text>
 </svg>
