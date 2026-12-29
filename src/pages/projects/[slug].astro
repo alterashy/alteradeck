@@ -1,6 +1,7 @@
 ---
 // src/pages/projects/[slug].astro
 import { getImage, Picture } from "astro:assets";
+import ProjectStatusBadge from "../../components/ui/ProjectStatusBadge.astro";
 import TechIcon from "../../components/ui/TechIcon.astro";
 import {
   projects,
@@ -83,9 +84,12 @@ const optimizedSnapshots = await Promise.all(
     <section class="py-12 md:py-16 border-b border-workbench-border/60">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
         <div class="max-w-3xl">
-          <p class="font-mono text-xs uppercase tracking-widest text-workbench-accent mb-3">
-            {project.tagline}
-          </p>
+          <div class="flex flex-wrap items-center gap-3 mb-3">
+            <ProjectStatusBadge status={project.status} />
+            <p class="font-mono text-xs uppercase tracking-widest text-workbench-accent">
+              {project.tagline}
+            </p>
+          </div>
           <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl text-workbench-text tracking-tight mb-5">
             {project.name}
           </h1>
