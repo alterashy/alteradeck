@@ -1,5 +1,6 @@
 ---
 // src/components/layout/ProjectsSection.astro
+import ProjectStatusBadge from '../ui/ProjectStatusBadge.astro';
 import TechIcon from '../ui/TechIcon.astro';
 import { projects } from '../../data/projects';
 import { withBase } from '../../utils/url';
@@ -30,42 +31,43 @@ import { withBase } from '../../utils/url';
     {projects.map((project) => {
       const hasShowcase = Boolean(project.showcase);
       const cardHref = hasShowcase ? withBase(`/projects/${project.slug}`) : project.link;
+      const isInteractive = Boolean(cardHref);
+      const CardTag = isInteractive ? 'a' : 'article';
 
       return (
-        <a
+        <CardTag
           href={cardHref}
-          target={hasShowcase ? undefined : '_blank'}
-          rel={hasShowcase ? undefined : 'noopener noreferrer'}
-          class="group flex flex-col justify-between p-5 sm:p-6 bg-workbench-surface/20 border border-workbench-border hover:border-workbench-accent/70 hover:bg-workbench-surface/35 transition-colors duration-200 ease-out relative overflow-hidden"
+          target={isInteractive && !hasShowcase ? '_blank' : undefined}
+          rel={isInteractive && !hasShowcase ? 'noopener noreferrer' : undefined}
+          class:list={[
+            'group flex flex-col justify-between p-5 sm:p-6 bg-workbench-surface/20 border border-workbench-border transition-colors duration-200 ease-out relative overflow-hidden',
+            isInteractive && 'hover:border-workbench-accent/70 hover:bg-workbench-surface/35'
+          ]}
         >
           <!-- Structural corner accent on hover -->
-          <div class="absolute top-0 right-0 size-10 bg-linear-to-bl from-workbench-accent/20 to-transparent translate-x-full -translate-y-full group-hover:translate-0 transition-transform duration-200 ease-out pointer-events-none"></div>
+          {isInteractive && (
+            <div class="absolute top-0 right-0 size-10 bg-linear-to-bl from-workbench-accent/20 to-transparent translate-x-full -translate-y-full group-hover:translate-0 transition-transform duration-200 ease-out pointer-events-none"></div>
+          )}
 
           <div>
             <!-- Meta Top Bar -->
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="font-mono text-[11px] text-workbench-accent tracking-wider font-semibold">
+              <span class="font-mono text-[11px] text-workbench-accent tracking-wider font-semibold shrink-0">
                 // {project.id}
               </span>
-              <span class="font-mono text-[10px] uppercase px-2 py-0.5 bg-workbench-surface border border-workbench-border text-workbench-muted">
+              <span class="font-mono text-[10px] uppercase px-2 py-0.5 bg-workbench-surface border border-workbench-border text-workbench-muted truncate">
                 {project.highlight}
               </span>
             </div>
 
-            <div class="flex items-start justify-between gap-3 mb-1">
-              <h3 class="font-display font-bold text-xl text-workbench-text group-hover:text-workbench-accent transition-colors duration-200 ease-out">
-                {project.name}
-              </h3>
-              <span class="font-mono text-[10px] uppercase tracking-wider text-workbench-accent shrink-0 mt-1.5 inline-flex items-center gap-1">
-                <span>{hasShowcase ? 'Showcase' : 'Repo'}</span>
-                <span
-                  class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                >
-                  {hasShowcase ? '→' : '↗'}
-                </span>
-              </span>
-            </div>
+            <h3
+              class:list={[
+                'font-display font-bold text-xl text-workbench-text mb-1 transition-colors duration-200 ease-out',
+                isInteractive && 'group-hover:text-workbench-accent'
+              ]}
+            >
+              {project.name}
+            </h3>
 
             <p class="font-mono text-xs text-workbench-muted/85 mb-3">
               {project.tagline}
@@ -76,8 +78,8 @@ import { withBase } from '../../utils/url';
             </p>
           </div>
 
-          <!-- Tech Stack Badges -->
-          <div class="pt-3.5 border-t border-workbench-border/60 mt-auto">
+          <div class="mt-auto space-y-3.5">
+            <!-- Tech Stack Badges -->
             <div class="flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-workbench-surface/80 border border-workbench-border font-mono text-[10px] text-workbench-text">
@@ -86,8 +88,28 @@ import { withBase } from '../../utils/url';
                 </span>
               ))}
             </div>
+
+            <!-- Footer Bar: Status + Action -->
+            <div class="pt-3.5 border-t border-workbench-border/60 flex items-center justify-between gap-3">
+              <ProjectStatusBadge status={project.status} />
+              {isInteractive ? (
+                <span class="font-mono text-[10px] uppercase tracking-wider text-workbench-accent shrink-0 inline-flex items-center gap-1">
+                  <span>{hasShowcase ? 'Showcase' : 'Link'}</span>
+                  <span
+                    class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  >
+                    {hasShowcase ? '→' : '↗'}
+                  </span>
+                </span>
+              ) : (
+                <span class="font-mono text-[10px] uppercase tracking-wider text-workbench-muted/80 shrink-0">
+                  WIP
+                </span>
+              )}
+            </div>
           </div>
-        </a>
+        </CardTag>
       );
     })}
   </div>

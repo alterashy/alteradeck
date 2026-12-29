@@ -1,6 +1,7 @@
 ---
 // src/pages/products/index.astro
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectStatusBadge from "../../components/ui/ProjectStatusBadge.astro";
 import TechIcon from "../../components/ui/TechIcon.astro";
 import { projects } from "../../data/projects";
 import { withBase } from "../../utils/url";
@@ -57,10 +58,7 @@ const publishedProducts = projects.filter((project) => project.isProduct);
 
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="inline-flex items-center gap-2 font-mono text-[11px] text-workbench-accent tracking-wider uppercase font-semibold">
-                  <span class="size-2 bg-workbench-accent" aria-hidden="true"></span>
-                  <span>Live</span>
-                </span>
+                <ProjectStatusBadge status={product.status} />
                 <span class="font-mono text-[10px] uppercase px-2 py-0.5 bg-workbench-surface border border-workbench-border text-workbench-muted">
                   {product.highlight}
                 </span>
@@ -88,15 +86,17 @@ const publishedProducts = projects.filter((project) => project.isProduct);
               </div>
 
               <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href={liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-4 py-2 bg-workbench-accent text-workbench-bg font-mono text-[11px] font-semibold uppercase tracking-widest hover:opacity-90 transition-opacity duration-200"
-                >
-                  <span>Launch App</span>
-                  <span aria-hidden="true">&#8599;</span>
-                </a>
+                {liveUrl && (
+                  <a
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 bg-workbench-accent text-workbench-bg font-mono text-[11px] font-semibold uppercase tracking-widest hover:opacity-90 transition-opacity duration-200"
+                  >
+                    <span>Launch App</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                )}
 
                 {showcaseHref && (
                   <a
