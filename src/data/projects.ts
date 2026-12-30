@@ -189,6 +189,95 @@ const projectEntries: Omit<Project, "id">[] = [
     },
   },
   {
+    slug: "denaloka",
+    name: "Denaloka",
+    tagline: "Schematic Location Map Editor",
+    description:
+      "A browser-based schematic location map studio for invitations, events, and print with vector road drafting, Google Maps reference tracing, one-click auto-tidy, and SVG/PNG/JSON export.",
+    highlight: "Vector Map Studio",
+    status: "live",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    link: "https://denaloka.vercel.app/",
+    isProduct: true,
+    showcase: {
+      liveUrl: "https://denaloka.vercel.app/",
+      overview: [
+        "Denaloka is a schematic location map editor created by Cartea for wedding invitations, event guides, print shops, and local businesses that need clean, legible venue maps without wrestling with general-purpose design tools.",
+        "Users can trace over Google Maps or reference images, draw structured roads, routes, and landmarks on a snap-to-grid vector canvas, preview multiple map themes, and export directly to theme-adaptive SVG, print-ready SVG, 2× PNG, or JSON.",
+      ],
+      specs: [
+        { label: "Role / Scope", value: "Product Design & Canvas Engine" },
+        { label: "Framework", value: "Next.js (App Router) + React" },
+        { label: "Canvas & Export", value: "Interactive SVG + 2× PNG + JSON" },
+        { label: "Deployment", value: "Vercel (Local-First Storage)" },
+      ],
+      snapshots: [],
+      engineeringHighlights: [
+        {
+          title: "Precision Vector Drafting Engine",
+          tag: "Canvas UX",
+          summary:
+            "Built-in snap-to-grid (10px / 20px), configurable angle locking (15° / 30° / 45°) with Shift free-angle override, pixel rulers, zoom/pan controls, and full undo/redo history for fast schematic map drawing.",
+        },
+        {
+          title: "One-Click Auto-Tidy Layout",
+          tag: "Smart Geometry",
+          summary:
+            "A dedicated tidy action snaps points back to the grid, straightens road segments, and separates overlapping text labels so hand-drawn maps look crisp and balanced immediately.",
+        },
+        {
+          title: "Google Maps & Reference Underlay",
+          tag: "Tracing Workflow",
+          summary:
+            "Load Google Maps or custom reference images behind the vector canvas to trace real-world intersections, toll exits, rivers, and landmarks into clean simplified diagrams.",
+        },
+        {
+          title: "Theme-Adaptive & Standalone SVG Export",
+          tag: "Export Engine",
+          summary:
+            "Exports dynamic SVGs wired with --inv-* CSS variables to automatically match Cartea invitation themes, alongside standalone SVGs for print/Figma/Illustrator, 2× high-res PNGs, and JSON project files.",
+        },
+      ],
+      capabilities: [
+        {
+          title: "Infrastructure, Routes & Landmarks",
+          description:
+            "Dedicated drawing tools for main roads, alleys, toll roads, railways, rivers, route paths, roundabouts, zones, direction arrows, street labels, and destination pins.",
+        },
+        {
+          title: "Canvas Presets & Metadata Overlays",
+          description:
+            "Switch between 3:2 landscape and 4:5 portrait ratios, adjust outer padding, and place toggleable compass roses and address cards (title, address, coordinates) in any corner.",
+        },
+        {
+          title: "Live Theme Previews & Shortcuts",
+          description:
+            "Preview maps in Neutral, Dark Blueprint, and Monochrome styles, toggle Daylight/Dark studio UI, and navigate quickly with single-key tool shortcuts.",
+        },
+        {
+          title: "Local Projects & Multi-Format Export",
+          description:
+            "Manage multiple map projects locally in the browser, export or import JSON backups, and download theme-adaptive SVG, standalone SVG, or 2× PNG assets.",
+        },
+      ],
+      stackGroups: [
+        {
+          category: "Application & Canvas",
+          items: [
+            { name: "Next.js", role: "App Router framework" },
+            { name: "React", role: "Interactive studio & inspector UI" },
+            { name: "TypeScript", role: "Typed geometry & map state" },
+            { name: "Tailwind CSS", role: "Studio layout & theme styling" },
+          ],
+        },
+        {
+          category: "Hosting & Delivery",
+          items: [{ name: "Vercel", role: "Production hosting & deployment" }],
+        },
+      ],
+    },
+  },
+  {
     slug: "mdforge",
     name: "MDForge",
     tagline: "Local Markdown Publishing Workbench",
