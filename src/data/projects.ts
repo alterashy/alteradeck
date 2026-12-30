@@ -108,10 +108,10 @@ const projectEntries: Omit<Project, "id">[] = [
     highlight: "Multi-Theme Stationery",
     status: "beta",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
-    link: "https://cartea-ashen.vercel.app/",
+    link: "https://cartea.web.id",
     isProduct: true,
     showcase: {
-      liveUrl: "https://cartea-ashen.vercel.app/",
+      liveUrl: "https://cartea.web.id",
       overview: [
         "Cartea is a digital wedding invitation platform designed with a fine stationery aesthetic, offering couples a clean, warm alternative to cluttered invitation templates.",
         "Visitors can explore curated themes in the catalog, try interactive desktop and mobile previews, test personalized guest names, and place orders directly via WhatsApp across Basic, Utama, and Custom packages.",
@@ -197,10 +197,10 @@ const projectEntries: Omit<Project, "id">[] = [
     highlight: "Vector Map Studio",
     status: "live",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
-    link: "https://denaloka.vercel.app/",
+    link: "https://cartea.web.id/denaloka",
     isProduct: true,
     showcase: {
-      liveUrl: "https://denaloka.vercel.app/",
+      liveUrl: "https://cartea.web.id/denaloka",
       overview: [
         "Denaloka is a schematic location map editor created by Cartea for wedding invitations, event guides, print shops, and local businesses that need clean, legible venue maps without wrestling with general-purpose design tools.",
         "Users can trace over Google Maps or reference images, draw structured roads, routes, and landmarks on a snap-to-grid vector canvas, preview multiple map themes, and export directly to theme-adaptive SVG, print-ready SVG, 2× PNG, or JSON.",
